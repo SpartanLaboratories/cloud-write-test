@@ -1,0 +1,462 @@
+{
+  "schema": "state-board/2",
+  "kind": "repository",
+  "slug": "cloud-write-test",
+  "header": {
+    "trail": "cloud-write-test",
+    "name": "cloud-write-test",
+    "function": "A throwaway repository for testing writes to GitHub. It holds Markdown documents only; its one system, a script that prints a greeting, is planned and not built.",
+    "chips": [{"from": "systems"}, {"from": "asis"}, {"from": "written"}, {"from": "model"}]
+  },
+  "sides": {"consumer": "someone at a shell", "external": "outside the repository"},
+  "tabs": [
+    {"id": "systems", "label": "Systems", "title": "Systems", "lede": "The repository's one system is planned: its card links its plan."},
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "What the repository is made of",
+      "lede": "Click the system for its role and its place in the C4 model.",
+      "alt": "The repository's one system, planned",
+      "map": {
+        "height": 190,
+        "lanes": [
+          {"id": "built", "text": "BUILT", "at": {"x": 40, "y": 30}, "align": "start"},
+          {"id": "planned", "text": "PLANNED", "at": {"x": 520, "y": 30}, "align": "start"}
+        ],
+        "notes": [{"id": "nothing-built", "at": {"x": 40, "y": 72}, "lines": ["No system yet: the repository holds", "Markdown documents only."]}],
+        "nodes": [
+          {
+            "id": "greeting",
+            "sys": "greeting-script",
+            "x": 520,
+            "y": 48,
+            "w": 340,
+            "h": 76,
+            "t": "Greeting script",
+            "s": ["greet.sh · greet.test.sh", "planned · nothing built yet"],
+            "d": {
+              "role": "Will print a greeting for the name it is given, or a default greeting with none. Its test, beside it, will run it and compare what it prints. It depends on nothing else in the repository."
+            }
+          }
+        ],
+        "deps": []
+      }
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "The context the repository sits in, its one planned system as a container, and how that system would be run.",
+      "elements": {"greeting": "repo.greeting"}
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "Processes",
+      "lede": "The repository runs nothing today; these are the shell processes its plan describes. Click one for details.",
+      "groups": [{"id": "greeting-script", "title": "Greeting script", "sub": "planned", "system": "greeting-script", "threads": ["sh greet.sh", "sh greet.test.sh"]}],
+      "threads": [
+        {
+          "name": "sh greet.sh",
+          "sys": "greeting-script",
+          "kind": "process",
+          "created": "planned: not built",
+          "runs": "The greeting script: it will print one greeting.",
+          "note": "Planned: its plan is in the Context Panel.",
+          "start": {"kind": "planned", "word": "planned"},
+          "short": "prints one greeting"
+        },
+        {
+          "name": "sh greet.test.sh",
+          "sys": "greeting-script",
+          "kind": "process",
+          "created": "planned: not built",
+          "runs": "The script's test: it will run the script, compare what it prints, and exit 1 when a greeting is wrong.",
+          "note": "Planned, and to be started by hand: the repository has no workflow that would run it.",
+          "start": {"kind": "planned", "word": "planned"},
+          "short": "runs the script and checks what it prints"
+        }
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "Which greeting is printed?",
+      "lede": "Pick what the script is given; the path lights up and ends at what it would print.",
+      "alt": "Decision path of the planned greeting script",
+      "flows": [
+        {
+          "id": "greeting",
+          "label": "which greeting",
+          "kicker": "DECISION PATH",
+          "runsOn": "",
+          "foot": "as planned: nothing of it is built",
+          "controls": [{"id": "given", "label": "Given", "def": "name", "options": [["name", "a name"], ["none", "no name"], ["other", "an empty name, or two"]]}],
+          "names": {"name": "given a name, Ada", "none": "given no name", "other": "given an empty name, or a second argument"},
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "part": "repo.greeting", "t": ["someone runs", "greet.sh"]},
+            "Q": {"c": 1, "r": 0, "k": "d", "part": "repo.greeting", "t": ["what is", "it given?"]},
+            "NAME": {"c": 2, "r": 0, "k": "t", "sys": "greeting-script", "t": ["prints", "Hello, Ada!"]},
+            "NONE": {"c": 2, "r": 1, "k": "t", "sys": "greeting-script", "t": ["prints", "Hello, world!"]},
+            "OPEN": {"c": 2, "r": 2, "k": "t", "part": "repo.greeting", "lvl": "NOT DECIDED", "status": "neutral", "t": ["not decided", "yet"]}
+          },
+          "edges": [["IN", "Q"], ["Q", "NAME", "a name"], ["Q", "NONE", "no name"], ["Q", "OPEN", "other"]],
+          "paths": [
+            {"id": "name", "when": {"given": "name"}, "path": ["IN", "Q", "NAME"], "outcome": "Planned: sh greet.sh Ada prints Hello, Ada!", "irrelevant": []},
+            {"id": "no-name", "when": {"given": "none"}, "path": ["IN", "Q", "NONE"], "outcome": "Planned: sh greet.sh prints Hello, world!", "irrelevant": []},
+            {
+              "id": "not-decided",
+              "when": {"given": "other"},
+              "path": ["IN", "Q", "OPEN"],
+              "outcome": "Not decided: the architecture leaves an empty name and a second argument to the script's own plan.",
+              "irrelevant": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "The script's test",
+      "lede": "One run of the planned test: step through it, or click any message.",
+      "alt": "Sequence of the planned test running the greeting script",
+      "sequence": {
+        "kicker": "SEQUENCE",
+        "lifelines": [
+          {"id": "person", "n": "someone at a shell", "side": "consumer"},
+          {"id": "test", "n": "greet.test.sh", "sys": "greeting-script"},
+          {"id": "script", "n": "greet.sh", "sys": "greeting-script"}
+        ],
+        "steps": [
+          {
+            "id": "run-test",
+            "from": "person",
+            "to": "test",
+            "label": "sh greet.test.sh",
+            "n": "The test is run by hand: no workflow starts it.",
+            "part": "repo.greeting"
+          },
+          {
+            "id": "with-name",
+            "from": "test",
+            "to": "script",
+            "label": "sh greet.sh Ada",
+            "n": "The test runs the script with a name. Which of the two cases comes first is left to the script's own plan.",
+            "part": "repo.greeting"
+          },
+          {
+            "id": "named-greeting",
+            "from": "script",
+            "to": "test",
+            "label": "Hello, Ada!",
+            "ret": true,
+            "n": "The greeting for that name, which the test compares.",
+            "part": "repo.greeting"
+          },
+          {"id": "without-name", "from": "test", "to": "script", "label": "sh greet.sh", "n": "The test runs the script with no name.", "part": "repo.greeting"},
+          {
+            "id": "default-greeting",
+            "from": "script",
+            "to": "test",
+            "label": "Hello, world!",
+            "ret": true,
+            "n": "The default greeting, which the test compares.",
+            "part": "repo.greeting"
+          },
+          {
+            "id": "result",
+            "from": "test",
+            "to": "person",
+            "label": "exit 1 when either is wrong",
+            "ret": true,
+            "n": "The test's exit status says whether both greetings were right.",
+            "part": "repo.greeting"
+          }
+        ],
+        "phases": [
+          {"id": "start", "label": "START", "from": "run-test", "to": "run-test"},
+          {"id": "checks", "label": "CHECKS", "from": "with-name", "to": "default-greeting"},
+          {"id": "result", "label": "RESULT", "from": "result", "to": "result"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles",
+      "lede": "How a change reaches the default branch, and what carries a version.",
+      "cards": [
+        {
+          "id": "change-to-main",
+          "title": "A change, to the default branch",
+          "sub": "nothing is built or published",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "branch", "text": "change on a branch", "phase": "start"},
+                {"id": "test-by-hand", "text": "`greet.test.sh`, by hand", "phase": "run", "part": "repo.greeting"},
+                {"id": "merge", "text": "merge into `main`", "phase": "stop"}
+              ]
+            },
+            {
+              "id": "nothing-required",
+              "kind": "note",
+              "text": "**Nothing checks a change by itself.** The repository has no workflow, and `main` has no branch rule and no required check.",
+              "phase": "stop"
+            }
+          ]
+        },
+        {
+          "id": "version-lines",
+          "title": "Version lines",
+          "sub": "none",
+          "phase": "stop",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "facts",
+              "columns": [{"id": "system", "text": "System"}, {"id": "version", "text": "Version"}],
+              "rows": [
+                {"id": "repository", "cells": ["the repository", "none: no build file, tag or release"]},
+                {"id": "greeting-script", "part": "sys:greeting-script", "cells": ["{swatch system=greeting-script|}Greeting script", "planned: none"]}
+              ]
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "change", "mark": {"phase": "start"}, "text": "change"},
+        {"id": "verify", "mark": {"phase": "run"}, "text": "verify"},
+        {"id": "land", "mark": {"phase": "stop"}, "text": "land"},
+        {"id": "planned-not-built", "mark": {"state": "planned"}, "text": "planned, not built"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {
+              "id": "greeting-script",
+              "part": "sys:greeting-script",
+              "system": "greeting-script",
+              "cells": [{"text": "Greeting script", "head": true}, "planned: nothing built yet"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {
+              "id": "greeting-script",
+              "part": "sys:greeting-script",
+              "system": "greeting-script",
+              "cells": [{"text": "Greeting script", "head": true}, "planned: nothing built yet"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "body": [
+        {
+          "id": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {
+              "id": "greeting-script",
+              "part": "sys:greeting-script",
+              "system": "greeting-script",
+              "cells": [{"text": "Greeting script", "head": true}, "planned: nothing built yet"]
+            }
+          ]
+        },
+        {"id": "repository", "kind": "text", "text": "The repository holds no test."}
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {
+              "id": "greeting-script",
+              "part": "sys:greeting-script",
+              "system": "greeting-script",
+              "cells": [{"text": "Greeting script", "head": true}, "planned: nothing built yet"]
+            }
+          ]
+        },
+        {"id": "repository", "kind": "text", "text": "The repository carries no version: no build file, tag or release."}
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "id": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {
+              "id": "greeting-script",
+              "part": "sys:greeting-script",
+              "system": "greeting-script",
+              "cells": [{"text": "Greeting script", "head": true}, "planned: nothing built yet"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [
+        {
+          "id": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {
+              "id": "greeting-script",
+              "part": "sys:greeting-script",
+              "system": "greeting-script",
+              "cells": [{"text": "Greeting script", "head": true}, "planned: nothing built yet"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "id": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {
+              "id": "greeting-script",
+              "part": "sys:greeting-script",
+              "system": "greeting-script",
+              "cells": [{"text": "Greeting script", "head": true}, "planned: nothing built yet"]
+            }
+          ]
+        },
+        {"id": "repository", "kind": "text", "text": "Nothing: the repository publishes no artifact."}
+      ]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "1 item · 2026-12-25",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "cloud-write-test-6",
+              "issue": 6,
+              "repo": "SpartanLaboratories/cloud-write-test",
+              "title": "Cloud chain trial: a greeting script",
+              "board": true,
+              "note": "tracking issue",
+              "badges": [{"id": "open", "text": "open"}],
+              "chain": {
+                "landed": 0,
+                "total": 2,
+                "units": [{"name": "Add greet.sh with its test", "state": "todo"}, {"name": "Say in the README what greet.sh does", "state": "todo"}]
+              },
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "cloud-write-test-7",
+                      "issue": 7,
+                      "repo": "SpartanLaboratories/cloud-write-test",
+                      "title": "Add greet.sh with its test",
+                      "board": true,
+                      "badges": [{"id": "greeting-script", "text": "Greeting script", "system": "greeting-script"}, {"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "cloud-write-test-8",
+                      "issue": 8,
+                      "repo": "SpartanLaboratories/cloud-write-test",
+                      "title": "Say in the README what greet.sh does",
+                      "board": true,
+                      "badges": [{"id": "greeting-script", "text": "Greeting script", "system": "greeting-script"}, {"id": "open", "text": "open"}]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "0 open · 2026-12-25",
+      "body": [{"id": "none", "kind": "text", "text": "None: every open issue is under the roadmap item."}]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {"id": "readme", "text": "[README](file:README.md)"},
+            {"id": "registry", "text": "`systems.json`: the registry this board is built from"},
+            {
+              "id": "greeting-script-plan",
+              "text": "[#6](issue:6), the plan of the greeting script: its [architecture](file:docs/plans/6-cloud-chain-trial-a-greeting-script/architecture.md) and [consequences](file:docs/plans/6-cloud-chain-trial-a-greeting-script/consequences.md)"
+            },
+            {"id": "repository-work-board", "text": "[Repository work board](work-board:): every planning and development run in the repository"}
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `docs/dashboards/systems.json` and `workspace.dsl`. Code is authoritative on any conflict.",
+  "hints": {
+    "systems": "Hover or focus the system's card for its paths and its plan.",
+    "structure": "Click the system for what it is for and its place in the C4 model.",
+    "threads": "Click a process for what runs in it and when it starts.",
+    "lifecycles": "The lifecycle facts are on the cards themselves."
+  },
+  "links": {"workBoard": "at:docs/plans", "boards": {"6": "at:docs/plans/6-cloud-chain-trial-a-greeting-script"}}
+}
