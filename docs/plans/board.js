@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/cloud-write-test",
-  "generated": "2026-12-25T23:42:17Z",
-  "asOf": "2026-12-25",
+  "generated": "2026-12-26T00:33:54Z",
+  "asOf": "2026-12-26",
   "tree": {
     "ref": "main",
-    "sha": "5205b68"
+    "sha": "1f6eec7"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -18,8 +18,8 @@ window.dashboardLive&&window.dashboardLive("board",
       "name": "Greeting script",
       "slot": 1,
       "top": "Greeting script",
-      "status": "planned",
-      "board": null
+      "status": "built",
+      "board": "docs/dashboards/greeting-script/index.html"
     }
   ],
   "groups": [
@@ -41,15 +41,15 @@ window.dashboardLive&&window.dashboardLive("board",
       "blocks": [],
       "board": "6-cloud-chain-trial-a-greeting-script/dashboard.html",
       "folder": "6-cloud-chain-trial-a-greeting-script/",
-      "branch": "docs/issue-6-cloud-chain-trial-a-greeting-script",
+      "branch": null,
       "system": null,
-      "step": "document",
-      "detail": "Document: 2 of 3 stages done; Document commit current.",
-      "since": "2026-12-25T23:36:49Z",
-      "updated": "2026-12-25T23:42:13Z",
+      "step": "implementation",
+      "detail": "0 of 2 units landed; #7 complete, awaiting its landing; #8 up next.",
+      "since": "2026-12-25T23:57:56Z",
+      "updated": "2026-12-26T00:22:58Z",
       "qa": [],
       "qaMax": 3,
-      "status": "planning",
+      "status": "building",
       "fixOf": null,
       "landed": null,
       "reconciliation": {
@@ -64,20 +64,30 @@ window.dashboardLive&&window.dashboardLive("board",
         "dropped": 0,
         "deferred": 0,
         "left": 0,
-        "planned": true,
+        "planned": false,
         "done": false,
-        "current": [],
+        "current": [
+          {
+            "issue": 7,
+            "slug": "greet-script",
+            "step": "document"
+          }
+        ],
         "next": {
-          "issue": 7,
-          "slug": "greet-script",
-          "blockedBy": []
+          "issue": 8,
+          "slug": "readme-sentence",
+          "blockedBy": [
+            {
+              "issue": 7
+            }
+          ]
         },
         "units": [
           {
             "n": 1,
             "issue": 7,
             "name": "Add greet.sh with its test",
-            "state": "todo"
+            "state": "current"
           },
           {
             "n": 2,
@@ -106,22 +116,129 @@ window.dashboardLive&&window.dashboardLive("board",
           "hold": "blocks"
         }
       ],
-      "board": null,
-      "folder": null,
-      "branch": null,
+      "board": "6-cloud-chain-trial-a-greeting-script/7-add-greet-sh-with-its-test/dashboard.html",
+      "folder": "6-cloud-chain-trial-a-greeting-script/7-add-greet-sh-with-its-test/",
+      "branch": "feat/issue-7-add-greet-sh-with-its-test",
       "system": "greeting-script",
-      "step": null,
-      "detail": "Open as #7; its run has not started. It starts first.",
-      "qa": [],
-      "qaMax": null,
-      "status": "next",
+      "step": "document",
+      "detail": "Document: 5 of 6 stages done; Document commit current.",
+      "since": "2026-12-26T00:22:58Z",
+      "updated": "2026-12-26T00:33:50Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "approved",
+          "date": "2026-12-26",
+          "at": "2026-12-26T00:22:58Z",
+          "findings": {
+            "test": 0,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 0
+          }
+        }
+      ],
+      "qaMax": 3,
+      "status": "complete",
+      "fixOf": null,
       "landed": null,
-      "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [],
+      "reconciliation": {
+        "state": "planned",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
       "systemName": "Greeting script",
-      "run": null,
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview · visit 1",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-25T23:57:56Z",
+            "to": "2026-12-26T00:04:27Z",
+            "ms": 391000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 2",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-26T00:06:32Z",
+            "to": "2026-12-26T00:07:08Z",
+            "ms": 36000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-26T00:07:08Z",
+            "to": "2026-12-26T00:07:08Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-26T00:07:08Z",
+            "to": "2026-12-26T00:19:55Z",
+            "ms": 767000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-26T00:19:55Z",
+            "to": "2026-12-26T00:20:49Z",
+            "ms": 54000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-26T00:20:49Z",
+            "to": "2026-12-26T00:21:41Z",
+            "ms": 52000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 50,
+            "from": "2026-12-26T00:21:41Z",
+            "to": "2026-12-26T00:22:58Z",
+            "ms": 77000
+          }
+        ],
+        "activeMs": 1377000,
+        "untimed": 1,
+        "rows": 6,
+        "asBuilt": {
+          "amended": 2,
+          "as-planned": 4
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "approved",
+            "at": "2026-12-26T00:22:58Z",
+            "findings": {
+              "test": 0,
+              "code": 0
+            },
+            "route": null
+          }
+        ],
+        "sized": "2026-12-25T23:57:56Z",
+        "merged": null
+      },
       "group": "6",
       "order": 1
     },
@@ -145,13 +262,19 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": "greeting-script",
       "step": null,
-      "detail": "Open as #8; its run has not started. It starts once #7 has landed.",
+      "detail": "Kept as #8; its run has not started. It starts once #7 has landed.",
       "qa": [],
       "qaMax": null,
-      "status": "not-started",
+      "status": "next",
       "landed": null,
       "reconciliation": null,
       "active": false,
+      "next": true,
+      "blockedBy": [
+        {
+          "issue": 7
+        }
+      ],
       "systemName": "Greeting script",
       "run": null,
       "group": "6",

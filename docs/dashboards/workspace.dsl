@@ -1,16 +1,15 @@
 // cloud-write-test — C4 model as code (Structurizr DSL): the systems and how they interact. Source of truth for the board beside it.
-// As-is at cloud-write-test docs/issue-6-cloud-chain-trial-a-greeting-script 5205b68 (2026-12-25). Code is authoritative on any conflict.
+// As-is at cloud-write-test feat/issue-7-add-greet-sh-with-its-test 92209a7 (2026-12-26). Code is authoritative on any conflict.
 workspace "cloud-write-test" "A throwaway repository for testing writes to GitHub." {
 
     !identifiers hierarchical
 
     model {
         user = person "Someone at a shell" "Works in a checkout of the repository and runs its scripts by hand."
-        repo = softwareSystem "cloud-write-test" "A throwaway repository for testing writes to GitHub. It holds documents only so far." {
-            // planned by the plan in the board's Context and not built yet: drawn dashed, never as built
-            greeting = container "Greeting script" "Will print a greeting for a name, or a default greeting with none: greet.sh, with its test greet.test.sh beside it." "POSIX shell script" "Planned"
+        repo = softwareSystem "cloud-write-test" "A throwaway repository for testing writes to GitHub. It holds one shell script with its test, and documents." {
+            greeting = container "Greeting script" "Prints a greeting for a name, or a default greeting with none: greet.sh, with its test greet.test.sh beside it." "POSIX shell script"
         }
-        user -> repo.greeting "Would run by hand (planned)"
+        user -> repo.greeting "Runs by hand"
     }
 
     views {
@@ -18,11 +17,11 @@ workspace "cloud-write-test" "A throwaway repository for testing writes to GitHu
             include *
             autoLayout lr
         }
-        container repo "Containers" "The systems in the repository: one, planned." {
+        container repo "Containers" "The systems in the repository: one." {
             include *
             autoLayout lr
         }
-        dynamic repo "Greeting" "How the script and its test would be run, as planned." {
+        dynamic repo "Greeting" "How the script and its test are run." {
             user -> repo.greeting "sh greet.sh Ada"
             user -> repo.greeting "sh greet.test.sh"
             autoLayout lr
