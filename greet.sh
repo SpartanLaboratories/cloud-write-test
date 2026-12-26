@@ -7,4 +7,5 @@
 # The name is the first argument, printed exactly as given; there are no options. An empty
 # name counts as no name, and any further argument is ignored.
 
+# An unset or an empty first argument falls back to "world".
 printf 'Hello, %s!\n' "${1:-world}"
