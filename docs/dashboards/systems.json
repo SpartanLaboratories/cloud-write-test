@@ -4,7 +4,7 @@
   "systems": [
     {"slug": "cloud-write-test", "name": "cloud-write-test", "kind": "repo", "parent": null, "status": "built",
      "function": "A throwaway repository for testing writes to GitHub.", "paths": ["."], "version": null,
-     "asIs": {"ref": "feat/issue-7-add-greet-sh-with-its-test", "sha": "92209a7", "date": "2026-12-26T00:22:56Z"}, "lastAmended": {"issue": 7, "sha": "92209a7"},
+     "asIs": {"ref": "docs/issue-8-say-in-the-readme-what-greet-sh-does", "sha": "8a30a29", "date": "2026-12-26T00:50:43Z"}, "lastAmended": {"issue": 8, "sha": "8a30a29"},
      "board": "index.html", "dsl": "workspace.dsl"},
     {"slug": "greeting-script", "name": "Greeting script", "kind": "system", "parent": null, "status": "built", "visibility": "internal-repo",
      "function": "Prints a greeting for a name given on the command line, or a default greeting with none, with a test beside it.",

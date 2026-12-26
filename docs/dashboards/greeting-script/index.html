@@ -797,7 +797,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {"id": "processes", "label": "Processes", "value": "2", "note": "one per script, each run by hand"},
     {"id": "inputs", "label": "Inputs", "value": "1 argument", "note": "the name · no options"},
     {"id": "checks", "label": "Checks", "value": "5", "note": "in one component test"},
-    {"id": "open-issues", "label": "Open issues", "value": "3", "note": "a tracking issue and its two sub-issues"}
+    {"id": "open-issues", "label": "Open issues", "value": "2", "note": "a tracking issue and its last sub-issue"}
   ],
   "sides": {"server": "the script", "client": "its test", "consumer": "someone at a shell", "external": "outside the repository"},
   "words": {"sends": "Writes", "threads": {"process": "a process of its own, started by hand"}},
@@ -1254,9 +1254,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "note": "tracking issue",
               "badges": [{"id": "open", "text": "open"}],
               "chain": {
-                "landed": 0,
+                "landed": 1,
                 "total": 2,
-                "units": [{"name": "Add greet.sh with its test", "state": "current"}, {"name": "Say in the README what greet.sh does", "state": "todo"}]
+                "units": [{"name": "Add greet.sh with its test", "state": "done"}, {"name": "Say in the README what greet.sh does", "state": "current"}]
               },
               "holds": [
                 {
@@ -1269,14 +1269,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                       "repo": "SpartanLaboratories/cloud-write-test",
                       "title": "Add greet.sh with its test",
                       "board": true,
-                      "badges": [{"id": "open", "text": "open"}]
+                      "badges": [{"id": "closed", "text": "closed"}]
                     },
                     {
                       "id": "cloud-write-test-8",
                       "issue": 8,
                       "repo": "SpartanLaboratories/cloud-write-test",
                       "title": "Say in the README what greet.sh does",
-                      "board": true,
                       "badges": [{"id": "open", "text": "open"}]
                     }
                   ]

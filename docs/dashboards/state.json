@@ -1,8 +1,8 @@
 {
   "slug": "cloud-write-test",
   "version": null,
-  "asIs": {"ref": "feat/issue-7-add-greet-sh-with-its-test", "sha": "92209a7", "date": "2026-12-26T00:22:56Z"},
-  "lastAmended": {"issue": 7, "title": "Add greet.sh with its test", "sha": "92209a7"},
-  "written": {"sha": "92209a7"},
-  "consumers": {"computed": {"sha": "92209a7", "from": "git"}, "checkedAt": "2026-12-26T00:33:10Z", "scanned": {"read": 0, "noCheckout": 14, "noCheckoutPublic": ["WebTools", "KotlinBottools", "SpartanGraphics", "SpartanUI", "GeneralTools", "SpartanLabsBuildFramework", "MagicBot", "OrganizationPage", ".dashboards", ".scripts", "MyGameTools", "MyGameServer", "MyGameClient", "RivenFell"]}, "systems": []}
+  "asIs": {"ref": "docs/issue-8-say-in-the-readme-what-greet-sh-does", "sha": "8a30a29", "date": "2026-12-26T00:50:43Z"},
+  "lastAmended": {"issue": 8, "title": "Say in the README what greet.sh does", "sha": "8a30a29"},
+  "written": {"sha": "8a30a29"},
+  "consumers": {"computed": {"sha": "8a30a29", "from": "git"}, "checkedAt": "2026-12-26T00:53:45Z", "scanned": {"read": 0, "noCheckout": 14, "noCheckoutPublic": ["WebTools", "KotlinBottools", "SpartanGraphics", "SpartanUI", "GeneralTools", "SpartanLabsBuildFramework", "MagicBot", "OrganizationPage", ".dashboards", ".scripts", "MyGameTools", "MyGameServer", "MyGameClient", "RivenFell"]}, "systems": []}
 }

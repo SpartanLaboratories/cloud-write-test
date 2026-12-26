@@ -1770,7 +1770,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
   "title": "Add greet.sh with its test",
   "issueTitle": "Add greet.sh with its test",
   "function": "Adds `greet.sh`, a POSIX shell script that prints a greeting: `sh greet.sh Ada` prints `Hello, Ada!`, and with no name it prints `Hello, world!`. Its test, `greet.test.sh`, stands beside it, checks both greetings and exits 1 when either is wrong. The change also starts the repository's `CHANGELOG.md`. It adds no build tool, no dependency and no published artifact, and it leaves the README's sentence about the script to #8.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-25T23:57:56Z",
   "parent": {
     "issue": 6,
@@ -1783,7 +1783,323 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     "sha": "3cbf823ef6bd1e7ee85102cbf07104bbd2405a07",
     "date": "2026-12-25"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "b40f439cab04fdbb9e3ac25a73fe3374b5deb06c",
+    "merge": "b40f439cab04fdbb9e3ac25a73fe3374b5deb06c",
+    "pr": 10,
+    "date": "2026-12-26",
+    "at": "2026-12-26T00:39:56Z",
+    "footprint": {
+      "computed": {
+        "base": "3cbf823",
+        "merge": "b40f439",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 25,
+        "add": 16042,
+        "del": 338,
+        "byKind": {
+          "code": {
+            "files": 2,
+            "add": 46,
+            "del": 0
+          },
+          "documents": {
+            "files": 5,
+            "add": 305,
+            "del": 0
+          },
+          "boards": {
+            "files": 18,
+            "add": 15691,
+            "del": 338
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 22,
+          "add": 15984,
+          "del": 338,
+          "kinds": {
+            "documents": 293,
+            "boards": 16029
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 13,
+              "add": 12165,
+              "del": 180,
+              "kinds": {
+                "documents": 293,
+                "boards": 12052
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/6-cloud-chain-trial-a-greeting-script/",
+                  "files": 10,
+                  "add": 11700,
+                  "del": 84,
+                  "kinds": {
+                    "documents": 293,
+                    "boards": 11491
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/6-cloud-chain-trial-a-greeting-script/7-add-greet-sh-with-its-test/",
+                      "files": 6,
+                      "add": 9809,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 292,
+                        "boards": 9517
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 9,
+              "add": 3819,
+              "del": 158,
+              "kinds": {
+                "boards": 3977
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/dashboards/greeting-script/",
+                  "files": 4,
+                  "add": 3597,
+                  "del": 0,
+                  "kinds": {
+                    "boards": 3597
+                  },
+                  "system": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/6-cloud-chain-trial-a-greeting-script/7-add-greet-sh-with-its-test/dashboard.html",
+          "add": 6976,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/greeting-script/index.html",
+          "add": 2985,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/6-cloud-chain-trial-a-greeting-script/7-add-greet-sh-with-its-test/plan.js",
+          "add": 1272,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/6-cloud-chain-trial-a-greeting-script/7-add-greet-sh-with-its-test/plan.json",
+          "add": 1269,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/6-cloud-chain-trial-a-greeting-script/dashboard.html",
+          "add": 630,
+          "del": 28,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/6-cloud-chain-trial-a-greeting-script/plan.js",
+          "add": 630,
+          "del": 28,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/6-cloud-chain-trial-a-greeting-script/plan.json",
+          "add": 630,
+          "del": 28,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/greeting-script/content.json",
+          "add": 554,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/6-cloud-chain-trial-a-greeting-script/7-add-greet-sh-with-its-test/plan.md",
+          "add": 219,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 111,
+          "del": 79,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 155,
+          "del": 32,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 155,
+          "del": 32,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 155,
+          "del": 32,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/content.json",
+          "add": 94,
+          "del": 62,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/greeting-script/workspace.dsl",
+          "add": 50,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/6-cloud-chain-trial-a-greeting-script/7-add-greet-sh-with-its-test/consequences.md",
+          "add": 45,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "greet.test.sh",
+          "add": 35,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "greeting-script"
+        },
+        {
+          "path": "docs/plans/6-cloud-chain-trial-a-greeting-script/7-add-greet-sh-with-its-test/final-implementation.md",
+          "add": 28,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 7,
+          "del": 6,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/workspace.dsl",
+          "add": 6,
+          "del": 7,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "CHANGELOG.md",
+          "add": 12,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "greet.sh",
+          "add": 11,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "greeting-script"
+        },
+        {
+          "path": "docs/dashboards/greeting-script/state.json",
+          "add": 8,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/state.json",
+          "add": 4,
+          "del": 4,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/6-cloud-chain-trial-a-greeting-script/consequences.md",
+          "add": 1,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 0,
+        "add": 0,
+        "del": 0
+      }
+    }
+  },
   "systems": [
     {
       "slug": "greeting-script",
@@ -1795,10 +2111,10 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-26T00:22:58Z",
-    "updated": "2026-12-26T00:36:33Z",
-    "detail": "Document: 6 of 6 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-26T00:43:08Z",
+    "updated": "2026-12-26T00:43:08Z",
+    "detail": "Landed in PR #10.",
     "steps": [
       "sizing",
       "interview",
@@ -1813,9 +2129,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [
@@ -1846,9 +2160,8 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     "remediation": null,
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-26T00:36:33Z",
-      "note": "6 of 6 stages done"
+      "name": "landed",
+      "at": "2026-12-26T00:43:08Z"
     },
     "history": {
       "sizing": [
@@ -2042,6 +2355,93 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-26T00:22:58Z",
+          "ended": "2026-12-26T00:39:08Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-26T00:36:33Z",
+            "note": "6 of 6 stages done"
+          },
+          "detail": "Document: 6 of 6 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-26T00:22:59Z",
+                "finished": "2026-12-26T00:24:55Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-26T00:24:55Z",
+                "finished": "2026-12-26T00:26:09Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-26T00:26:09Z",
+                "finished": "2026-12-26T00:28:51Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "finished": "2026-12-26T00:28:51Z"
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-26T00:28:51Z",
+                "finished": "2026-12-26T00:33:50Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-26T00:33:50Z",
+                "finished": "2026-12-26T00:36:33Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-26T00:39:08Z",
+          "ended": "2026-12-26T00:39:27Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-26T00:39:08Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-26T00:39:27Z",
+          "ended": "2026-12-26T00:43:08Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "merge",
+            "at": "2026-12-26T00:39:27Z",
+            "note": "merging"
+          },
+          "detail": "Merge: merging it."
+        }
       ]
     },
     "next": null,
@@ -2144,6 +2544,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "date": "2026-12-26",
       "ref": "plan.md",
       "note": "three new files at the repository root, landing together as one change; the README, a workflow and the line endings stay as they are"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-26",
+      "ref": "PR #10",
+      "note": "merged as b40f439"
     }
   ],
   "trail": [
@@ -2242,6 +2649,22 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "date": "2026-12-26",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "Landed in PR #10, merge b40f439",
+      "ref": "PR #10"
     }
   ],
   "rows": [
@@ -2305,6 +2728,72 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "link": "plan.md#current-state"
         }
       ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "`greet.sh` is added at the repository root.",
+            "ref": "plan.md#file-by-file-changes",
+            "excerpt": {
+              "ref": "plan.md#file-by-file-changes",
+              "heading": "File-by-file changes",
+              "paragraph": "All three files are new and stand at the repository root, with LF endings.",
+              "hash": "d9cc6deebba6"
+            }
+          },
+          {
+            "text": "The first argument is the name, and any further argument is ignored.",
+            "ref": "plan.md#requirements",
+            "excerpt": {
+              "ref": "plan.md#requirements",
+              "heading": "Requirements",
+              "paragraph": "`sh greet.sh Ada` prints `Hello, Ada!` on standard output. · With no name, the script prints `Hello, world!`. An empty name counts as no name. · The name is the first argument, and any further argument is ignored: `sh greet.sh Ada Lovelace` prints `Hello, Ada!`. · The name is printed exactly as given, whatever characters it holds. There are no options. · Both scripts are POSIX shell scripts: they rely on nothing that only one shell has. · `greet.test.sh`, beside it, checks 1 to 4. It exits 1 when any greeting is wrong, and 0 when every one is right. · `CHANGELOG.md` records the script under …",
+              "hash": "9ef503d6490e"
+            }
+          },
+          {
+            "text": "An empty name counts as no name, so it gets `Hello, world!`.",
+            "ref": "plan.md#requirements",
+            "excerpt": {
+              "ref": "plan.md#requirements",
+              "heading": "Requirements",
+              "paragraph": "`sh greet.sh Ada` prints `Hello, Ada!` on standard output. · With no name, the script prints `Hello, world!`. An empty name counts as no name. · The name is the first argument, and any further argument is ignored: `sh greet.sh Ada Lovelace` prints `Hello, Ada!`. · The name is printed exactly as given, whatever characters it holds. There are no options. · Both scripts are POSIX shell scripts: they rely on nothing that only one shell has. · `greet.test.sh`, beside it, checks 1 to 4. It exits 1 when any greeting is wrong, and 0 when every one is right. · `CHANGELOG.md` records the script under …",
+              "hash": "9ef503d6490e"
+            }
+          },
+          {
+            "text": "The name is printed exactly as given: no part of it is read as an option or as a format.",
+            "ref": "plan.md#design",
+            "excerpt": {
+              "ref": "plan.md#design",
+              "heading": "Design",
+              "paragraph": "`greet.sh` is one `printf` command. The greeting is its format and the name is its argument, so a `%` or a backslash in a name is printed and never interpreted. `${1:-world}` gives the default for a missing name and for an empty one, and since the script reads only `$1`, any further argument is ignored. The script has no failure of its own: its exit status is that of `printf`, which is 0 unless the greeting cannot be written.",
+              "hash": "6a8ac0bcfc67"
+            }
+          }
+        ],
+        "defense": "The script is one `printf` command: the greeting is its format and the name its argument, so nothing in a name is interpreted. One default covers a missing name and an empty one, and only the first argument is read. It uses only what POSIX defines, so it holds in any shell that follows the standard, and it is run through `sh`, so it is not made executable.",
+        "steps": [
+          {
+            "id": "greet.sh",
+            "what": "Add the script at the repository root: one command under a comment that states what it promises.",
+            "files": [
+              "greet.sh"
+            ],
+            "check": "`sh greet.sh Ada` prints `Hello, Ada!`, `sh greet.sh` prints `Hello, world!`, and `sh greet.test.sh` exits 0",
+            "link": "plan.md#greetsh"
+          }
+        ],
+        "tests": [
+          "component: `greet.test.sh`, all five of its checks, run once where `sh` is dash and once where it is bash"
+        ],
+        "risks": [
+          "Only dash and bash were run: another `sh` is assumed to read the script the same way",
+          "A name made only of blanks is not empty, so it is printed as given"
+        ],
+        "source": "plan.md, Design and greet.sh",
+        "link": "plan.md#greetsh"
+      },
       "asBuilt": {
         "state": "amended",
         "statements": [
@@ -2371,72 +2860,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "d6e1808"
         ],
         "verified": "`greet.test.sh` printed nothing and exited 0 where `sh` is dash and where it is bash, from the repository root and from another folder."
-      },
-      "verdict": {
-        "kind": "build",
-        "statements": [
-          {
-            "text": "`greet.sh` is added at the repository root.",
-            "ref": "plan.md#file-by-file-changes",
-            "excerpt": {
-              "ref": "plan.md#file-by-file-changes",
-              "heading": "File-by-file changes",
-              "paragraph": "All three files are new and stand at the repository root, with LF endings.",
-              "hash": "d9cc6deebba6"
-            }
-          },
-          {
-            "text": "The first argument is the name, and any further argument is ignored.",
-            "ref": "plan.md#requirements",
-            "excerpt": {
-              "ref": "plan.md#requirements",
-              "heading": "Requirements",
-              "paragraph": "`sh greet.sh Ada` prints `Hello, Ada!` on standard output. · With no name, the script prints `Hello, world!`. An empty name counts as no name. · The name is the first argument, and any further argument is ignored: `sh greet.sh Ada Lovelace` prints `Hello, Ada!`. · The name is printed exactly as given, whatever characters it holds. There are no options. · Both scripts are POSIX shell scripts: they rely on nothing that only one shell has. · `greet.test.sh`, beside it, checks 1 to 4. It exits 1 when any greeting is wrong, and 0 when every one is right. · `CHANGELOG.md` records the script under …",
-              "hash": "9ef503d6490e"
-            }
-          },
-          {
-            "text": "An empty name counts as no name, so it gets `Hello, world!`.",
-            "ref": "plan.md#requirements",
-            "excerpt": {
-              "ref": "plan.md#requirements",
-              "heading": "Requirements",
-              "paragraph": "`sh greet.sh Ada` prints `Hello, Ada!` on standard output. · With no name, the script prints `Hello, world!`. An empty name counts as no name. · The name is the first argument, and any further argument is ignored: `sh greet.sh Ada Lovelace` prints `Hello, Ada!`. · The name is printed exactly as given, whatever characters it holds. There are no options. · Both scripts are POSIX shell scripts: they rely on nothing that only one shell has. · `greet.test.sh`, beside it, checks 1 to 4. It exits 1 when any greeting is wrong, and 0 when every one is right. · `CHANGELOG.md` records the script under …",
-              "hash": "9ef503d6490e"
-            }
-          },
-          {
-            "text": "The name is printed exactly as given: no part of it is read as an option or as a format.",
-            "ref": "plan.md#design",
-            "excerpt": {
-              "ref": "plan.md#design",
-              "heading": "Design",
-              "paragraph": "`greet.sh` is one `printf` command. The greeting is its format and the name is its argument, so a `%` or a backslash in a name is printed and never interpreted. `${1:-world}` gives the default for a missing name and for an empty one, and since the script reads only `$1`, any further argument is ignored. The script has no failure of its own: its exit status is that of `printf`, which is 0 unless the greeting cannot be written.",
-              "hash": "6a8ac0bcfc67"
-            }
-          }
-        ],
-        "defense": "The script is one `printf` command: the greeting is its format and the name its argument, so nothing in a name is interpreted. One default covers a missing name and an empty one, and only the first argument is read. It uses only what POSIX defines, so it holds in any shell that follows the standard, and it is run through `sh`, so it is not made executable.",
-        "steps": [
-          {
-            "id": "greet.sh",
-            "what": "Add the script at the repository root: one command under a comment that states what it promises.",
-            "files": [
-              "greet.sh"
-            ],
-            "check": "`sh greet.sh Ada` prints `Hello, Ada!`, `sh greet.sh` prints `Hello, world!`, and `sh greet.test.sh` exits 0",
-            "link": "plan.md#greetsh"
-          }
-        ],
-        "tests": [
-          "component: `greet.test.sh`, all five of its checks, run once where `sh` is dash and once where it is bash"
-        ],
-        "risks": [
-          "Only dash and bash were run: another `sh` is assumed to read the script the same way",
-          "A name made only of blanks is not empty, so it is printed as given"
-        ],
-        "source": "plan.md, Design and greet.sh",
-        "link": "plan.md#greetsh"
       }
     },
     {
@@ -2472,6 +2895,71 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "link": "../architecture.md#7-add-greetsh-with-its-test"
         }
       ],
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "`greet.test.sh` stands beside the script at the repository root, not in a folder of its own.",
+            "ref": "plan.md#test-plan",
+            "excerpt": {
+              "ref": "plan.md#test-plan",
+              "heading": "Test plan",
+              "paragraph": "`greet.test.sh` belongs to the component tests: it runs the repository's one component in isolation, with no outside call to stand in for. It stands beside the script and not in a folder for its set, because the repository has no test source root and only this one test; its first comment names the set instead. It takes no more than a moment, so it is also the check to run before a commit.",
+              "hash": "a66b8b23cf35"
+            }
+          },
+          {
+            "text": "It makes five checks: the two greetings the issue names, an empty name, a further argument, and a name with awkward characters.",
+            "ref": "plan.md#greettestsh",
+            "excerpt": {
+              "ref": "plan.md#greettestsh",
+              "heading": "greet.test.sh",
+              "paragraph": "Five checks, each naming the behaviour it holds the script to, the greeting it expects and the arguments it passes.",
+              "hash": "0a8377996c18"
+            }
+          },
+          {
+            "text": "It goes on after a wrong greeting, so one run names every wrong one.",
+            "ref": "plan.md#design",
+            "excerpt": {
+              "ref": "plan.md#design",
+              "heading": "Design",
+              "paragraph": "`greet.sh` is one `printf` command. The greeting is its format and the name is its argument, so a `%` or a backslash in a name is printed and never interpreted. `${1:-world}` gives the default for a missing name and for an empty one, and since the script reads only `$1`, any further argument is ignored. The script has no failure of its own: its exit status is that of `printf`, which is 0 unless the greeting cannot be written.",
+              "hash": "6a8ac0bcfc67"
+            }
+          },
+          {
+            "text": "It exits 1 when any greeting is wrong, and 0 when every one is right.",
+            "ref": "plan.md#requirements",
+            "excerpt": {
+              "ref": "plan.md#requirements",
+              "heading": "Requirements",
+              "paragraph": "`sh greet.sh Ada` prints `Hello, Ada!` on standard output. · With no name, the script prints `Hello, world!`. An empty name counts as no name. · The name is the first argument, and any further argument is ignored: `sh greet.sh Ada Lovelace` prints `Hello, Ada!`. · The name is printed exactly as given, whatever characters it holds. There are no options. · Both scripts are POSIX shell scripts: they rely on nothing that only one shell has. · `greet.test.sh`, beside it, checks 1 to 4. It exits 1 when any greeting is wrong, and 0 when every one is right. · `CHANGELOG.md` records the script under …",
+              "hash": "9ef503d6490e"
+            }
+          }
+        ],
+        "defense": "The test runs the script through `sh`, as it is meant to be run, and compares what it prints with the greeting it should print. It finds the script by its own path, so it runs from any folder. A script that is missing or does not run prints no greeting, and so fails every check.",
+        "steps": [
+          {
+            "id": "greet.test.sh",
+            "what": "Add the test beside the script: five checks, each naming the behaviour, the greeting it expects and the arguments it passes.",
+            "files": [
+              "greet.test.sh"
+            ],
+            "check": "`sh greet.test.sh` prints nothing and exits 0, once where `sh` is dash and once where it is bash",
+            "link": "plan.md#greettestsh"
+          }
+        ],
+        "tests": [
+          "component: the file is the repository's one test, and its first comment names its set"
+        ],
+        "risks": [
+          "It does not check the newline that ends the greeting, or the script's exit status: both follow from the script's one command"
+        ],
+        "source": "plan.md, Test plan",
+        "link": "plan.md#test-plan"
+      },
       "asBuilt": {
         "state": "amended",
         "statements": [
@@ -2538,71 +3026,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "d6e1808"
         ],
         "verified": "`greet.test.sh` printed nothing and exited 0 where `sh` is dash and where it is bash, from the repository root and from another folder. Beside a script that greets an empty name as given, it named that greeting and exited 1 in both."
-      },
-      "verdict": {
-        "kind": "build",
-        "statements": [
-          {
-            "text": "`greet.test.sh` stands beside the script at the repository root, not in a folder of its own.",
-            "ref": "plan.md#test-plan",
-            "excerpt": {
-              "ref": "plan.md#test-plan",
-              "heading": "Test plan",
-              "paragraph": "`greet.test.sh` belongs to the component tests: it runs the repository's one component in isolation, with no outside call to stand in for. It stands beside the script and not in a folder for its set, because the repository has no test source root and only this one test; its first comment names the set instead. It takes no more than a moment, so it is also the check to run before a commit.",
-              "hash": "a66b8b23cf35"
-            }
-          },
-          {
-            "text": "It makes five checks: the two greetings the issue names, an empty name, a further argument, and a name with awkward characters.",
-            "ref": "plan.md#greettestsh",
-            "excerpt": {
-              "ref": "plan.md#greettestsh",
-              "heading": "greet.test.sh",
-              "paragraph": "Five checks, each naming the behaviour it holds the script to, the greeting it expects and the arguments it passes.",
-              "hash": "0a8377996c18"
-            }
-          },
-          {
-            "text": "It goes on after a wrong greeting, so one run names every wrong one.",
-            "ref": "plan.md#design",
-            "excerpt": {
-              "ref": "plan.md#design",
-              "heading": "Design",
-              "paragraph": "`greet.sh` is one `printf` command. The greeting is its format and the name is its argument, so a `%` or a backslash in a name is printed and never interpreted. `${1:-world}` gives the default for a missing name and for an empty one, and since the script reads only `$1`, any further argument is ignored. The script has no failure of its own: its exit status is that of `printf`, which is 0 unless the greeting cannot be written.",
-              "hash": "6a8ac0bcfc67"
-            }
-          },
-          {
-            "text": "It exits 1 when any greeting is wrong, and 0 when every one is right.",
-            "ref": "plan.md#requirements",
-            "excerpt": {
-              "ref": "plan.md#requirements",
-              "heading": "Requirements",
-              "paragraph": "`sh greet.sh Ada` prints `Hello, Ada!` on standard output. · With no name, the script prints `Hello, world!`. An empty name counts as no name. · The name is the first argument, and any further argument is ignored: `sh greet.sh Ada Lovelace` prints `Hello, Ada!`. · The name is printed exactly as given, whatever characters it holds. There are no options. · Both scripts are POSIX shell scripts: they rely on nothing that only one shell has. · `greet.test.sh`, beside it, checks 1 to 4. It exits 1 when any greeting is wrong, and 0 when every one is right. · `CHANGELOG.md` records the script under …",
-              "hash": "9ef503d6490e"
-            }
-          }
-        ],
-        "defense": "The test runs the script through `sh`, as it is meant to be run, and compares what it prints with the greeting it should print. It finds the script by its own path, so it runs from any folder. A script that is missing or does not run prints no greeting, and so fails every check.",
-        "steps": [
-          {
-            "id": "greet.test.sh",
-            "what": "Add the test beside the script: five checks, each naming the behaviour, the greeting it expects and the arguments it passes.",
-            "files": [
-              "greet.test.sh"
-            ],
-            "check": "`sh greet.test.sh` prints nothing and exits 0, once where `sh` is dash and once where it is bash",
-            "link": "plan.md#greettestsh"
-          }
-        ],
-        "tests": [
-          "component: the file is the repository's one test, and its first comment names its set"
-        ],
-        "risks": [
-          "It does not check the newline that ends the greeting, or the script's exit status: both follow from the script's one command"
-        ],
-        "source": "plan.md, Test plan",
-        "link": "plan.md#test-plan"
       }
     },
     {
@@ -2630,41 +3053,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "link": "../architecture.md#7-add-greetsh-with-its-test"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`CHANGELOG.md` was created at the repository root, in the Keep a Changelog layout.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Three new files at the repository root, each with mode 100644 and LF endings: `greet.sh`, its component test `greet.test.sh` and `CHANGELOG.md`. The changelog has the text the plan gives. The two scripts have the commands the plan gives, with four more line comments.",
-              "hash": "c3008e2fcdb6"
-            }
-          },
-          {
-            "text": "Its one entry, for the script, stands under `## [Unreleased]`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Three new files at the repository root, each with mode 100644 and LF endings: `greet.sh`, its component test `greet.test.sh` and `CHANGELOG.md`. The changelog has the text the plan gives. The two scripts have the commands the plan gives, with four more line comments.",
-              "hash": "c3008e2fcdb6"
-            }
-          }
-        ],
-        "changes": [],
-        "link": "final-implementation.md#what-was-built",
-        "files": [
-          "CHANGELOG.md"
-        ],
-        "commits": [
-          "92209a7"
-        ]
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -2704,6 +3092,41 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "risks": [],
         "source": "plan.md, CHANGELOG.md",
         "link": "plan.md#changelogmd"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`CHANGELOG.md` was created at the repository root, in the Keep a Changelog layout.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Three new files at the repository root, each with mode 100644 and LF endings: `greet.sh`, its component test `greet.test.sh` and `CHANGELOG.md`. The changelog has the text the plan gives. The two scripts have the commands the plan gives, with four more line comments.",
+              "hash": "c3008e2fcdb6"
+            }
+          },
+          {
+            "text": "Its one entry, for the script, stands under `## [Unreleased]`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Three new files at the repository root, each with mode 100644 and LF endings: `greet.sh`, its component test `greet.test.sh` and `CHANGELOG.md`. The changelog has the text the plan gives. The two scripts have the commands the plan gives, with four more line comments.",
+              "hash": "c3008e2fcdb6"
+            }
+          }
+        ],
+        "changes": [],
+        "link": "final-implementation.md#what-was-built",
+        "files": [
+          "CHANGELOG.md"
+        ],
+        "commits": [
+          "92209a7"
+        ]
       }
     },
     {
@@ -2739,24 +3162,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "link": "../architecture.md#7-add-greetsh-with-its-test"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "`README.md` was left as it was.",
-            "state": "as-planned",
-            "ref": "consequences.md#what-the-landing-changes",
-            "excerpt": {
-              "ref": "consequences.md#what-the-landing-changes",
-              "heading": "What the landing changes",
-              "paragraph": "It adds `greet.sh`, `greet.test.sh` and `CHANGELOG.md` at the repository root, and this issue's documents and board in this folder. `README.md` and `write-check.md` stay as they are.",
-              "hash": "71c524ea455e"
-            }
-          }
-        ],
-        "changes": [],
-        "link": "consequences.md#what-the-landing-changes"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -2779,6 +3184,24 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md, Non-goals and Interfaces with sibling units",
         "link": "plan.md#interfaces-with-sibling-units"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "`README.md` was left as it was.",
+            "state": "as-planned",
+            "ref": "consequences.md#what-the-landing-changes",
+            "excerpt": {
+              "ref": "consequences.md#what-the-landing-changes",
+              "heading": "What the landing changes",
+              "paragraph": "It adds `greet.sh`, `greet.test.sh` and `CHANGELOG.md` at the repository root, and this issue's documents and board in this folder. `README.md` and `write-check.md` stay as they are.",
+              "hash": "71c524ea455e"
+            }
+          }
+        ],
+        "changes": [],
+        "link": "consequences.md#what-the-landing-changes"
       }
     },
     {
@@ -2806,24 +3229,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "link": "../architecture.md#non-goals"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "No workflow was added; the test was run by hand.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Three new files at the repository root, each with mode 100644 and LF endings: `greet.sh`, its component test `greet.test.sh` and `CHANGELOG.md`. The changelog has the text the plan gives. The two scripts have the commands the plan gives, with four more line comments.",
-              "hash": "c3008e2fcdb6"
-            }
-          }
-        ],
-        "changes": [],
-        "link": "final-implementation.md#what-was-built"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -2846,6 +3251,24 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md, Non-goals and Test plan",
         "link": "plan.md#non-goals"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "No workflow was added; the test was run by hand.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Three new files at the repository root, each with mode 100644 and LF endings: `greet.sh`, its component test `greet.test.sh` and `CHANGELOG.md`. The changelog has the text the plan gives. The two scripts have the commands the plan gives, with four more line comments.",
+              "hash": "c3008e2fcdb6"
+            }
+          }
+        ],
+        "changes": [],
+        "link": "final-implementation.md#what-was-built"
       }
     },
     {
@@ -2873,24 +3296,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "link": "../architecture.md#non-goals"
         }
       ],
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "No line-ending rule was added; both scripts were committed with LF endings.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "Three new files at the repository root, each with mode 100644 and LF endings: `greet.sh`, its component test `greet.test.sh` and `CHANGELOG.md`. The changelog has the text the plan gives. The two scripts have the commands the plan gives, with four more line comments.",
-              "hash": "c3008e2fcdb6"
-            }
-          }
-        ],
-        "changes": [],
-        "link": "final-implementation.md#what-was-built"
-      },
       "verdict": {
         "kind": "leave",
         "statements": [
@@ -2914,12 +3319,30 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         ],
         "source": "plan.md, Risks and edge cases",
         "link": "plan.md#risks-and-edge-cases"
+      },
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "No line-ending rule was added; both scripts were committed with LF endings.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "Three new files at the repository root, each with mode 100644 and LF endings: `greet.sh`, its component test `greet.test.sh` and `CHANGELOG.md`. The changelog has the text the plan gives. The two scripts have the commands the plan gives, with four more line comments.",
+              "hash": "c3008e2fcdb6"
+            }
+          }
+        ],
+        "changes": [],
+        "link": "final-implementation.md#what-was-built"
       }
     }
   ],
   "impact": {
-    "basis": "plan",
-    "summary": "The repository publishes nothing and carries no version, so this landing moves no version and makes no release. It adds `greet.sh`, `greet.test.sh` and `CHANGELOG.md` at the repository root and leaves `README.md` and `write-check.md` as they are. #8 can start once it has landed. The boards that showed the script as planned show it as built, and the state board says what it does with an empty name and with a second argument.",
+    "basis": "as-built",
+    "summary": "The repository publishes nothing and carries no version, so this landing moved no version and made no release. It added `greet.sh`, `greet.test.sh` and `CHANGELOG.md` at the repository root and left `README.md` and `write-check.md` as they were. #8 can start now that it has landed. The boards that showed the script as planned show it as built, and the state board says what it does with an empty name and with a second argument.",
     "none": "Nothing in the repository runs the script but its own test, so no caller is affected; there is no earlier script or test to move onto `greet.sh`, and nothing is published for another repository to use.",
     "release": {
       "bump": "none",
@@ -2933,7 +3356,15 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     "conversion": [],
     "changes": [],
     "source": "consequences.md",
-    "link": "consequences.md#what-the-landing-changes"
+    "link": "consequences.md#what-the-landing-changes",
+    "dump": {
+      "computed": {
+        "base": "3cbf823",
+        "merge": "b40f439",
+        "from": "git"
+      },
+      "dumps": []
+    }
   },
   "tests": {
     "base": "main",
