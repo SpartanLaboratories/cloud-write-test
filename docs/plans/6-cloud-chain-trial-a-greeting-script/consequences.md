@@ -26,6 +26,7 @@ published for another repository to use.
 
 - **#7** leaves `main` with a script the README does not mention until #8 lands
   ([Order and route](architecture.md#order-and-route)).
+  As built: [what it gives #8](7-add-greet-sh-with-its-test/consequences.md#the-sibling-unit).
 - **#8** opens by saying that `README.md` says only that the repository is throwaway. That
   is no longer exact once this plan has landed, because the boards' two lines are there by
   then. The sentence #8 adds stays the same.

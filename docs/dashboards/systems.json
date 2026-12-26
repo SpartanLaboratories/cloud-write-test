@@ -1,15 +1,16 @@
 {
   "repo": "SpartanLaboratories/cloud-write-test",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "systems": [
     {"slug": "cloud-write-test", "name": "cloud-write-test", "kind": "repo", "parent": null, "status": "built",
      "function": "A throwaway repository for testing writes to GitHub.", "paths": ["."], "version": null,
-     "asIs": {"ref": "docs/issue-6-cloud-chain-trial-a-greeting-script", "sha": "5205b68", "date": "2026-12-25T23:36:47Z"}, "lastAmended": {"issue": 6, "sha": "5205b68"},
+     "asIs": {"ref": "feat/issue-7-add-greet-sh-with-its-test", "sha": "92209a7", "date": "2026-12-26T00:22:56Z"}, "lastAmended": {"issue": 7, "sha": "92209a7"},
      "board": "index.html", "dsl": "workspace.dsl"},
-    {"slug": "greeting-script", "name": "Greeting script", "kind": "system", "parent": null, "status": "planned", "visibility": "internal-repo",
-     "function": "Will print a greeting for a name given on the command line, or a default greeting with none, with a test beside it.",
+    {"slug": "greeting-script", "name": "Greeting script", "kind": "system", "parent": null, "status": "built", "visibility": "internal-repo",
+     "function": "Prints a greeting for a name given on the command line, or a default greeting with none, with a test beside it.",
      "paths": ["greet.sh", "greet.test.sh"], "version": null,
-     "plannedBy": {"issue": 6, "architecture": "docs/plans/6-cloud-chain-trial-a-greeting-script/architecture.md", "units": [{"unit": 1, "slug": "greet-script", "subIssue": 7}]},
-     "c4": {"workspace.dsl": "repo.greeting"}}
+     "asIs": {"ref": "feat/issue-7-add-greet-sh-with-its-test", "sha": "92209a7", "date": "2026-12-26T00:22:56Z"}, "lastAmended": {"issue": 7, "sha": "92209a7"},
+     "board": "greeting-script/index.html", "dsl": "greeting-script/workspace.dsl",
+     "c4": {"workspace.dsl": "repo.greeting", "greeting-script/workspace.dsl": "repo.greeting"}}
   ]
 }

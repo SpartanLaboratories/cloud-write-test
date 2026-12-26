@@ -1,8 +1,8 @@
 {
   "slug": "cloud-write-test",
   "version": null,
-  "asIs": {"ref": "docs/issue-6-cloud-chain-trial-a-greeting-script", "sha": "5205b68", "date": "2026-12-25T23:36:47Z"},
-  "lastAmended": {"issue": 6, "title": "Cloud chain trial: a greeting script", "sha": "5205b68"},
-  "written": {"sha": "5205b68"},
-  "consumers": {"computed": {"sha": "5205b68", "from": "git"}, "checkedAt": "2026-12-25T23:41:44Z", "scanned": {"read": 0, "noCheckout": 14, "noCheckoutPublic": ["WebTools", "KotlinBottools", "SpartanGraphics", "SpartanUI", "GeneralTools", "SpartanLabsBuildFramework", "MagicBot", "OrganizationPage", ".dashboards", ".scripts", "MyGameTools", "MyGameServer", "MyGameClient", "RivenFell"]}, "systems": []}
+  "asIs": {"ref": "feat/issue-7-add-greet-sh-with-its-test", "sha": "92209a7", "date": "2026-12-26T00:22:56Z"},
+  "lastAmended": {"issue": 7, "title": "Add greet.sh with its test", "sha": "92209a7"},
+  "written": {"sha": "92209a7"},
+  "consumers": {"computed": {"sha": "92209a7", "from": "git"}, "checkedAt": "2026-12-26T00:33:10Z", "scanned": {"read": 0, "noCheckout": 14, "noCheckoutPublic": ["WebTools", "KotlinBottools", "SpartanGraphics", "SpartanUI", "GeneralTools", "SpartanLabsBuildFramework", "MagicBot", "OrganizationPage", ".dashboards", ".scripts", "MyGameTools", "MyGameServer", "MyGameClient", "RivenFell"]}, "systems": []}
 }

@@ -1,0 +1,554 @@
+{
+  "schema": "state-board/2",
+  "kind": "system",
+  "slug": "greeting-script",
+  "header": {
+    "trail": "[cloud-write-test](at:docs/dashboards) › Greeting script",
+    "name": "Greeting script",
+    "function": "A POSIX shell script, `greet.sh`, that prints a greeting for the name it is given, or for the world when it is given none. Its test, `greet.test.sh`, stands beside it at the repository root and is run by hand.",
+    "chips": [
+      {"id": "platform", "label": "platform", "value": "**POSIX shell**"},
+      {"id": "visibility", "label": "visibility", "value": "**internal · repo**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"id": "source", "label": "Source", "value": "2 files", "note": "the script and its test"},
+    {"id": "processes", "label": "Processes", "value": "2", "note": "one per script, each run by hand"},
+    {"id": "inputs", "label": "Inputs", "value": "1 argument", "note": "the name · no options"},
+    {"id": "checks", "label": "Checks", "value": "5", "note": "in one component test"},
+    {"id": "open-issues", "label": "Open issues", "value": "3", "note": "a tracking issue and its two sub-issues"}
+  ],
+  "sides": {"server": "the script", "client": "its test", "consumer": "someone at a shell", "external": "outside the repository"},
+  "words": {"sends": "Writes", "threads": {"process": "a process of its own, started by hand"}},
+  "tabs": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "Component map",
+      "lede": "The test runs the script; the script knows nothing of the test. Click a box for its role and its place in the C4 model.",
+      "alt": "Component map of the greeting script: greet.sh, and its test greet.test.sh",
+      "map": {
+        "h": 220,
+        "lanes": [
+          {"id": "script", "text": "THE SCRIPT", "at": {"x": 40, "y": 44}, "align": "start"},
+          {"id": "test", "text": "ITS TEST", "at": {"x": 520, "y": 44}, "align": "start"}
+        ],
+        "notes": [{"id": "no-other-dependency", "at": {"x": 40, "y": 176}, "lines": ["Neither script reads or runs anything else in the repository."]}],
+        "nodes": [
+          {
+            "id": "script",
+            "side": "server",
+            "vis": "pub",
+            "x": 40,
+            "y": 60,
+            "w": 440,
+            "h": 84,
+            "t": "greet.sh",
+            "s": "one printf · prints one greeting",
+            "d": {
+              "role": "Prints one greeting on standard output. The name is its first argument, printed exactly as given; a missing or empty one falls back to world, and any further argument is ignored. It has no options.",
+              "vis": "what the system offers · shell script",
+              "files": ["greet.sh"],
+              "threads": ["sh greet.sh"]
+            }
+          },
+          {
+            "id": "test",
+            "side": "client",
+            "vis": "int",
+            "x": 520,
+            "y": 60,
+            "w": 440,
+            "h": 84,
+            "t": "greet.test.sh",
+            "s": "five checks · runs the script for each",
+            "d": {
+              "role": "Runs the script once for each of its five checks and compares what it prints with the greeting it should print. It finds the script by its own path, so it runs from any folder, and it goes on after a wrong greeting, so one run names every wrong one.",
+              "vis": "the system's own check · shell script",
+              "files": ["greet.test.sh"],
+              "threads": ["sh greet.test.sh"]
+            }
+          }
+        ]
+      },
+      "legend": [
+        {"id": "public-script", "mark": {"side": "server", "visibility": "public"}, "text": "the script · what the system offers"},
+        {"id": "internal-test", "mark": {"side": "client", "visibility": "internal"}, "text": "its test · the system's own check"}
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {"script": "repo.greeting.script", "test": "repo.greeting.test"}
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "Processes",
+      "lede": "Each script is a shell process of its own and starts no background work. Click one for details.",
+      "groups": [{"id": "script", "title": "The script", "threads": ["sh greet.sh"]}, {"id": "test", "title": "Its test", "threads": ["sh greet.test.sh"]}],
+      "threads": [
+        {
+          "name": "sh greet.sh",
+          "side": "server",
+          "kind": "process",
+          "created": "by hand, or by the test, once for each check",
+          "runs": "The greeting script: one printf, and then it exits.",
+          "sends": ["the greeting and a newline, on standard output"],
+          "start": {"kind": "process", "word": "process"},
+          "short": "prints one greeting and exits"
+        },
+        {
+          "name": "sh greet.test.sh",
+          "side": "client",
+          "kind": "process",
+          "created": "by hand: the repository has no workflow that runs it",
+          "runs": "The five checks, one after another. Each starts sh greet.sh and waits for it.",
+          "sends": ["nothing when every greeting is right", "one line for each wrong greeting, on standard error"],
+          "start": {"kind": "process", "word": "process"},
+          "short": "runs the script five times and checks what it prints"
+        }
+      ],
+      "legend": [
+        {"id": "script", "mark": {"thread": "server"}, "text": "the script"},
+        {"id": "test", "mark": {"thread": "client"}, "text": "its test"},
+        {"id": "process", "mark": {"start": "process", "word": "process"}, "text": "a process of its own"}
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision path",
+      "title": "Which greeting is printed, and what the test reports",
+      "lede": "Pick what the script is given, or what the test finds; the path lights up.",
+      "alt": "Decision paths of the greeting script and its test",
+      "flows": [
+        {
+          "id": "greeting",
+          "label": "the greeting",
+          "kicker": "DECISION PATH",
+          "runsOn": "sh greet.sh",
+          "foot": "runs in sh greet.sh",
+          "controls": [
+            {
+              "id": "given",
+              "label": "Given",
+              "def": "name",
+              "options": [["name", "a name"], ["none", "no name"], ["empty", "an empty name"], ["more", "a name and more"]]
+            }
+          ],
+          "names": {"name": "given a name, Ada", "none": "given no name", "empty": "given an empty name", "more": "given a name and a further argument, Ada Lovelace"},
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["reads its", "first argument"]},
+            "Q": {"c": 1, "r": 0, "k": "d", "t": ["missing", "or empty?"]},
+            "NAME": {"c": 2, "r": 0, "k": "t", "status": "neutral", "lvl": "THE NAME", "t": ["prints", "Hello, Ada!"]},
+            "WORLD": {"c": 2, "r": 1, "k": "t", "status": "neutral", "lvl": "THE DEFAULT", "t": ["prints", "Hello, world!"]}
+          },
+          "edges": [["IN", "Q"], ["Q", "NAME", "no"], ["Q", "WORLD", "yes"]],
+          "paths": [
+            {"id": "name", "when": {"given": "name"}, "path": ["IN", "Q", "NAME"], "outcome": "sh greet.sh Ada prints Hello, Ada!", "irrelevant": []},
+            {"id": "no-name", "when": {"given": "none"}, "path": ["IN", "Q", "WORLD"], "outcome": "sh greet.sh prints Hello, world!", "irrelevant": []},
+            {
+              "id": "empty-name",
+              "when": {"given": "empty"},
+              "path": ["IN", "Q", "WORLD"],
+              "outcome": "An empty name counts as no name: sh greet.sh '' prints Hello, world!",
+              "irrelevant": []
+            },
+            {
+              "id": "further-argument",
+              "when": {"given": "more"},
+              "path": ["IN", "Q", "NAME"],
+              "outcome": "Every argument after the first is ignored: sh greet.sh Ada Lovelace prints Hello, Ada!",
+              "irrelevant": []
+            }
+          ]
+        },
+        {
+          "id": "test-result",
+          "label": "the test's result",
+          "kicker": "DECISION PATH",
+          "runsOn": "sh greet.test.sh",
+          "foot": "runs in sh greet.test.sh",
+          "controls": [{"id": "greetings", "label": "Greetings", "def": "right", "options": [["right", "all right"], ["wrong", "any wrong"]]}],
+          "names": {"right": "every greeting right", "wrong": "one greeting or more wrong"},
+          "nodes": {
+            "RUN": {"c": 0, "r": 0, "k": "p", "t": ["runs greet.sh", "for each check"]},
+            "CMP": {"c": 1, "r": 0, "k": "d", "t": ["every greeting", "as expected?"]},
+            "OK": {"c": 2, "r": 0, "k": "t", "status": "good", "lvl": "EXIT 0", "t": ["prints nothing"]},
+            "NAMES": {"c": 1, "r": 1, "k": "p", "t": ["names each wrong one", "on standard error"]},
+            "FAIL": {"c": 2, "r": 1, "k": "t", "status": "critical", "lvl": "EXIT 1", "t": ["the test fails"]}
+          },
+          "edges": [["RUN", "CMP"], ["CMP", "OK", "yes"], ["CMP", "NAMES", "no"], ["NAMES", "FAIL"]],
+          "paths": [
+            {
+              "id": "all-right",
+              "when": {"greetings": "right"},
+              "path": ["RUN", "CMP", "OK"],
+              "outcome": "Every greeting is right: the test prints nothing and exits 0.",
+              "irrelevant": []
+            },
+            {
+              "id": "any-wrong",
+              "when": {"greetings": "wrong"},
+              "path": ["RUN", "CMP", "NAMES", "FAIL"],
+              "outcome": "Each wrong greeting is named with what was expected and what was printed; the test runs every check and then exits 1.",
+              "irrelevant": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "One run of the test",
+      "lede": "The five checks in their order: step through them, or click any message.",
+      "alt": "Sequence of the test running the greeting script five times",
+      "sequence": {
+        "kicker": "SEQUENCE",
+        "lifelines": [
+          {"id": "person", "n": "someone at a shell", "side": "consumer"},
+          {"id": "test", "n": "greet.test.sh", "side": "client"},
+          {"id": "script", "n": "greet.sh", "side": "server"}
+        ],
+        "steps": [
+          {
+            "id": "run-test",
+            "from": "person",
+            "to": "test",
+            "label": "sh greet.test.sh",
+            "n": "The test is run by hand, from any folder: no workflow starts it."
+          },
+          {"id": "name-run", "from": "test", "to": "script", "label": "sh greet.sh Ada", "n": "The check that the script greets the name it is given."},
+          {
+            "id": "name-greeting",
+            "from": "script",
+            "to": "test",
+            "label": "Hello, Ada!",
+            "ret": true,
+            "n": "What the script prints. The test compares it with Hello, Ada!"
+          },
+          {
+            "id": "no-name-run",
+            "from": "test",
+            "to": "script",
+            "label": "sh greet.sh",
+            "n": "The check that the script greets the world when it is given no name."
+          },
+          {
+            "id": "no-name-greeting",
+            "from": "script",
+            "to": "test",
+            "label": "Hello, world!",
+            "ret": true,
+            "n": "What the script prints. The test compares it with Hello, world!"
+          },
+          {"id": "empty-name-run", "from": "test", "to": "script", "label": "sh greet.sh ''", "n": "The check that the script takes an empty name as no name."},
+          {
+            "id": "empty-name-greeting",
+            "from": "script",
+            "to": "test",
+            "label": "Hello, world!",
+            "ret": true,
+            "n": "What the script prints. The test compares it with Hello, world!"
+          },
+          {
+            "id": "further-argument-run",
+            "from": "test",
+            "to": "script",
+            "label": "sh greet.sh Ada Lovelace",
+            "n": "The check that the script ignores every argument after the name."
+          },
+          {
+            "id": "further-argument-greeting",
+            "from": "script",
+            "to": "test",
+            "label": "Hello, Ada!",
+            "ret": true,
+            "n": "What the script prints. The test compares it with Hello, Ada!"
+          },
+          {
+            "id": "exact-name-run",
+            "from": "test",
+            "to": "script",
+            "label": "sh greet.sh '-n 100%\\t'",
+            "n": "The check that the script prints the name exactly as it is given."
+          },
+          {
+            "id": "exact-name-greeting",
+            "from": "script",
+            "to": "test",
+            "label": "Hello, -n 100%\\t!",
+            "ret": true,
+            "n": "What the script prints. The test compares it with Hello, -n 100%\\t!"
+          },
+          {
+            "id": "result",
+            "from": "test",
+            "to": "person",
+            "label": "exit 0, or 1 when any is wrong",
+            "ret": true,
+            "n": "Nothing is printed when every greeting is right; otherwise each wrong one has been named on standard error."
+          }
+        ],
+        "phases": [
+          {"id": "start", "label": "START", "from": "run-test", "to": "run-test"},
+          {"id": "checks", "label": "CHECKS", "from": "name-run", "to": "exact-name-greeting"},
+          {"id": "result", "label": "RESULT", "from": "result", "to": "result"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles",
+      "lede": "What each script does from its start to its exit, and what holds while it runs.",
+      "cards": [
+        {
+          "id": "script-run",
+          "title": "A run of `greet.sh`",
+          "sub": "one command",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "read", "text": "read the first argument", "phase": "start"},
+                {"id": "print", "text": "print the greeting", "phase": "run"},
+                {"id": "exit", "text": "exit with `printf`'s status", "phase": "stop"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "test-run",
+          "title": "A run of `greet.test.sh`",
+          "sub": "every check runs, even after a wrong one",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "find", "text": "find `greet.sh` beside it", "phase": "start"},
+                {"id": "check", "text": "run and compare, five times", "phase": "run"},
+                {"id": "exit", "text": "exit 0, or 1 when any was wrong", "phase": "stop"}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Rules",
+          "phase": "run",
+          "body": [
+            {
+              "id": "exact-name",
+              "kind": "note",
+              "text": "**The name is never read as a format or an option.** It is `printf`'s argument and the greeting its format, so `%`, a backslash or a leading `-n` is printed as given."
+            },
+            {"id": "no-state", "kind": "note", "text": "**No state is kept.** Neither script writes a file, so one run leaves nothing for the next."}
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "start", "mark": {"phase": "start"}, "text": "start"},
+        {"id": "run", "mark": {"phase": "run"}, "text": "run · the work and its rules"},
+        {"id": "stop", "mark": {"phase": "stop"}, "text": "stop · the exit"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "script-status", "text": "`greet.sh` has no failure of its own: it exits 0, or with `printf`'s status when the greeting cannot be written."},
+            {
+              "id": "test-status",
+              "text": "`greet.test.sh` exits 1 when any greeting is wrong, and names each on standard error. With no `greet.sh` beside it, every check fails."
+            },
+            {"id": "retries", "text": "Nothing is retried."},
+            {
+              "id": "line-endings",
+              "text": "{gap|Nothing fixes the line endings.} In a checkout that converts them to CRLF, `greet.sh` prints a stray carriage return before the `!`, and the test stops on a shell error."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "none", "text": "None: there are no options and no settings. The first argument is the whole input."},
+            {"id": "tier", "text": "No stability tier is stated: nothing is published."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "1 file · 5 checks",
+      "body": [
+        {"id": "bars", "kind": "bars", "label": "Checks per test set", "rows": [{"id": "component", "name": "component", "count": 5, "text": "5"}]},
+        {
+          "id": "run",
+          "kind": "text",
+          "text": "Run it with `sh greet.test.sh`; nothing runs it by itself. {gap|It does not check the newline that ends a greeting, nor the exit status of the script.}"
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "version", "text": "No version: the repository has no build file, tag or release."},
+            {"id": "changelog", "text": "`CHANGELOG.md` records the script under Unreleased."},
+            {"id": "shells", "text": "Written for any POSIX `sh`. {gap|Run only where `sh` is dash and where it is bash.}"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [{"id": "parallel", "text": "Any number of runs at the same time: none writes a file or keeps state, so they do not meet."}]
+        }
+      ]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [{"id": "list", "kind": "list", "items": [{"id": "none", "text": "None: a run holds nothing once it has exited."}]}]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "nothing", "text": "Nothing: no artifact is published."},
+            {"id": "needs", "text": "A run needs `sh` with `printf`; the test also needs `dirname`."}
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "1 item · 2026-12-26",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "cloud-write-test-6",
+              "issue": 6,
+              "repo": "SpartanLaboratories/cloud-write-test",
+              "title": "Cloud chain trial: a greeting script",
+              "board": true,
+              "note": "tracking issue",
+              "badges": [{"id": "open", "text": "open"}],
+              "chain": {
+                "landed": 0,
+                "total": 2,
+                "units": [{"name": "Add greet.sh with its test", "state": "current"}, {"name": "Say in the README what greet.sh does", "state": "todo"}]
+              },
+              "holds": [
+                {
+                  "id": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "id": "cloud-write-test-7",
+                      "issue": 7,
+                      "repo": "SpartanLaboratories/cloud-write-test",
+                      "title": "Add greet.sh with its test",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    },
+                    {
+                      "id": "cloud-write-test-8",
+                      "issue": 8,
+                      "repo": "SpartanLaboratories/cloud-write-test",
+                      "title": "Say in the README what greet.sh does",
+                      "board": true,
+                      "badges": [{"id": "open", "text": "open"}]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "0 open · 2026-12-26",
+      "body": [{"id": "none", "kind": "text", "text": "None: every open issue is under the roadmap item."}]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "plan-7",
+              "text": "[#7](issue:7), which built the script: its [plan](file:docs/plans/6-cloud-chain-trial-a-greeting-script/7-add-greet-sh-with-its-test/plan.md), its [record as built](file:docs/plans/6-cloud-chain-trial-a-greeting-script/7-add-greet-sh-with-its-test/final-implementation.md) and its [consequences](file:docs/plans/6-cloud-chain-trial-a-greeting-script/7-add-greet-sh-with-its-test/consequences.md)"
+            },
+            {
+              "id": "architecture-6",
+              "text": "[#6](issue:6), which designed it: its [architecture](file:docs/plans/6-cloud-chain-trial-a-greeting-script/architecture.md)"
+            },
+            {"id": "changelog", "text": "[CHANGELOG](file:CHANGELOG.md)"},
+            {"id": "workspace-dsl", "text": "`workspace.dsl`: the C4 model beside this board; the C4 tab is drawn from it"},
+            {"id": "repository-work-board", "text": "[Repository work board](work-board:): every planning and development run in the repository"}
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "hints": {
+    "structure": "Click a script for what it does, its file and its place in the C4 model.",
+    "threads": "Click a process for what runs in it, what starts it and what it writes.",
+    "lifecycles": "The lifecycle facts are on the cards themselves."
+  },
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/cloud-write-test",
+    "source": "https://github.com/SpartanLaboratories/cloud-write-test/blob/main/",
+    "workBoard": "at:docs/plans",
+    "boards": {"6": "at:docs/plans/6-cloud-chain-trial-a-greeting-script", "7": "at:docs/plans/6-cloud-chain-trial-a-greeting-script/7-add-greet-sh-with-its-test"}
+  }
+}
