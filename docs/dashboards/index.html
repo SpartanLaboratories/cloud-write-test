@@ -1343,9 +1343,9 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "note": "tracking issue",
               "badges": [{"id": "open", "text": "open"}],
               "chain": {
-                "landed": 0,
+                "landed": 1,
                 "total": 2,
-                "units": [{"name": "Add greet.sh with its test", "state": "current"}, {"name": "Say in the README what greet.sh does", "state": "todo"}]
+                "units": [{"name": "Add greet.sh with its test", "state": "done"}, {"name": "Say in the README what greet.sh does", "state": "current"}]
               },
               "holds": [
                 {
@@ -1358,14 +1358,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
                       "repo": "SpartanLaboratories/cloud-write-test",
                       "title": "Add greet.sh with its test",
                       "board": true,
-                      "badges": [{"id": "greeting-script", "text": "Greeting script", "system": "greeting-script"}, {"id": "open", "text": "open"}]
+                      "badges": [{"id": "greeting-script", "text": "Greeting script", "system": "greeting-script"}, {"id": "closed", "text": "closed"}]
                     },
                     {
                       "id": "cloud-write-test-8",
                       "issue": 8,
                       "repo": "SpartanLaboratories/cloud-write-test",
                       "title": "Say in the README what greet.sh does",
-                      "board": true,
                       "badges": [{"id": "greeting-script", "text": "Greeting script", "system": "greeting-script"}, {"id": "open", "text": "open"}]
                     }
                   ]
@@ -1429,7 +1428,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   "systems": [
     {"slug": "cloud-write-test", "name": "cloud-write-test", "kind": "repo", "parent": null, "status": "built",
      "function": "A throwaway repository for testing writes to GitHub.", "paths": ["."], "version": null,
-     "asIs": {"ref": "feat/issue-7-add-greet-sh-with-its-test", "sha": "92209a7", "date": "2026-12-26T00:22:56Z"}, "lastAmended": {"issue": 7, "sha": "92209a7"},
+     "asIs": {"ref": "docs/issue-8-say-in-the-readme-what-greet-sh-does", "sha": "8a30a29", "date": "2026-12-26T00:50:43Z"}, "lastAmended": {"issue": 8, "sha": "8a30a29"},
      "board": "index.html", "dsl": "workspace.dsl"},
     {"slug": "greeting-script", "name": "Greeting script", "kind": "system", "parent": null, "status": "built", "visibility": "internal-repo",
      "function": "Prints a greeting for a name given on the command line, or a default greeting with none, with a test beside it.",
@@ -1447,17 +1446,17 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "cloud-write-test",
   "version": null,
-  "asIs": {"ref": "feat/issue-7-add-greet-sh-with-its-test", "sha": "92209a7", "date": "2026-12-26T00:22:56Z"},
-  "lastAmended": {"issue": 7, "title": "Add greet.sh with its test", "sha": "92209a7"},
-  "written": {"sha": "92209a7"},
-  "consumers": {"computed": {"sha": "92209a7", "from": "git"}, "checkedAt": "2026-12-26T00:33:10Z", "scanned": {"read": 0, "noCheckout": 14, "noCheckoutPublic": ["WebTools", "KotlinBottools", "SpartanGraphics", "SpartanUI", "GeneralTools", "SpartanLabsBuildFramework", "MagicBot", "OrganizationPage", ".dashboards", ".scripts", "MyGameTools", "MyGameServer", "MyGameClient", "RivenFell"]}, "systems": []}
+  "asIs": {"ref": "docs/issue-8-say-in-the-readme-what-greet-sh-does", "sha": "8a30a29", "date": "2026-12-26T00:50:43Z"},
+  "lastAmended": {"issue": 8, "title": "Say in the README what greet.sh does", "sha": "8a30a29"},
+  "written": {"sha": "8a30a29"},
+  "consumers": {"computed": {"sha": "8a30a29", "from": "git"}, "checkedAt": "2026-12-26T00:53:45Z", "scanned": {"read": 0, "noCheckout": 14, "noCheckoutPublic": ["WebTools", "KotlinBottools", "SpartanGraphics", "SpartanUI", "GeneralTools", "SpartanLabsBuildFramework", "MagicBot", "OrganizationPage", ".dashboards", ".scripts", "MyGameTools", "MyGameServer", "MyGameClient", "RivenFell"]}, "systems": []}
 }
 </script>
 
 <!-- A verbatim copy of workspace.dsl (scripts/embed.js … dsl). -->
 <script type="text/plain" id="dsl">
 // cloud-write-test — C4 model as code (Structurizr DSL): the systems and how they interact. Source of truth for the board beside it.
-// As-is at cloud-write-test feat/issue-7-add-greet-sh-with-its-test 92209a7 (2026-12-26). Code is authoritative on any conflict.
+// As-is at cloud-write-test docs/issue-8-say-in-the-readme-what-greet-sh-does 8a30a29 (2026-12-26). Code is authoritative on any conflict.
 workspace "cloud-write-test" "A throwaway repository for testing writes to GitHub." {
 
     !identifiers hierarchical

@@ -416,9 +416,9 @@
               "note": "tracking issue",
               "badges": [{"id": "open", "text": "open"}],
               "chain": {
-                "landed": 0,
+                "landed": 1,
                 "total": 2,
-                "units": [{"name": "Add greet.sh with its test", "state": "current"}, {"name": "Say in the README what greet.sh does", "state": "todo"}]
+                "units": [{"name": "Add greet.sh with its test", "state": "done"}, {"name": "Say in the README what greet.sh does", "state": "current"}]
               },
               "holds": [
                 {
@@ -431,14 +431,13 @@
                       "repo": "SpartanLaboratories/cloud-write-test",
                       "title": "Add greet.sh with its test",
                       "board": true,
-                      "badges": [{"id": "greeting-script", "text": "Greeting script", "system": "greeting-script"}, {"id": "open", "text": "open"}]
+                      "badges": [{"id": "greeting-script", "text": "Greeting script", "system": "greeting-script"}, {"id": "closed", "text": "closed"}]
                     },
                     {
                       "id": "cloud-write-test-8",
                       "issue": 8,
                       "repo": "SpartanLaboratories/cloud-write-test",
                       "title": "Say in the README what greet.sh does",
-                      "board": true,
                       "badges": [{"id": "greeting-script", "text": "Greeting script", "system": "greeting-script"}, {"id": "open", "text": "open"}]
                     }
                   ]

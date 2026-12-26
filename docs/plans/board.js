@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/cloud-write-test",
-  "generated": "2026-12-26T00:33:54Z",
+  "generated": "2026-12-26T00:54:25Z",
   "asOf": "2026-12-26",
   "tree": {
     "ref": "main",
-    "sha": "1f6eec7"
+    "sha": "8a30a29"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -44,23 +44,23 @@ window.dashboardLive&&window.dashboardLive("board",
       "branch": null,
       "system": null,
       "step": "implementation",
-      "detail": "0 of 2 units landed; #7 complete, awaiting its landing; #8 up next.",
+      "detail": "1 of 2 units landed; #8 complete, awaiting its landing.",
       "since": "2026-12-25T23:57:56Z",
-      "updated": "2026-12-26T00:22:58Z",
+      "updated": "2026-12-26T00:52:53Z",
       "qa": [],
       "qaMax": 3,
       "status": "building",
       "fixOf": null,
       "landed": null,
       "reconciliation": {
-        "state": "planned",
-        "landed": 0,
+        "state": "partial",
+        "landed": 1,
         "total": 2
       },
       "active": false,
       "chain": {
         "total": 2,
-        "landed": 0,
+        "landed": 1,
         "dropped": 0,
         "deferred": 0,
         "left": 0,
@@ -68,32 +68,24 @@ window.dashboardLive&&window.dashboardLive("board",
         "done": false,
         "current": [
           {
-            "issue": 7,
-            "slug": "greet-script",
-            "step": "document"
+            "issue": 8,
+            "slug": "readme-sentence",
+            "step": null
           }
         ],
-        "next": {
-          "issue": 8,
-          "slug": "readme-sentence",
-          "blockedBy": [
-            {
-              "issue": 7
-            }
-          ]
-        },
+        "next": null,
         "units": [
           {
             "n": 1,
             "issue": 7,
             "name": "Add greet.sh with its test",
-            "state": "current"
+            "state": "done"
           },
           {
             "n": 2,
             "issue": 8,
             "name": "Say in the README what greet.sh does",
-            "state": "todo"
+            "state": "current"
           }
         ]
       },
@@ -105,7 +97,8 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 7,
       "title": "Add greet.sh with its test",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-25",
       "parent": 6,
       "waitsOn": [],
@@ -113,17 +106,17 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 8,
           "state": "OPEN",
-          "hold": "blocks"
+          "hold": "enables"
         }
       ],
       "board": "6-cloud-chain-trial-a-greeting-script/7-add-greet-sh-with-its-test/dashboard.html",
       "folder": "6-cloud-chain-trial-a-greeting-script/7-add-greet-sh-with-its-test/",
-      "branch": "feat/issue-7-add-greet-sh-with-its-test",
+      "branch": null,
       "system": "greeting-script",
-      "step": "document",
-      "detail": "Document: 5 of 6 stages done; Document commit current.",
-      "since": "2026-12-26T00:22:58Z",
-      "updated": "2026-12-26T00:33:50Z",
+      "step": "landed",
+      "detail": "Landed in PR #10.",
+      "since": "2026-12-26T00:43:08Z",
+      "updated": "2026-12-26T00:43:08Z",
       "qa": [
         {
           "pass": 1,
@@ -141,15 +134,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "complete",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 10,
+        "merge": "b40f439cab04fdbb9e3ac25a73fe3374b5deb06c",
+        "version": null,
+        "date": "2026-12-26"
+      },
       "reconciliation": {
-        "state": "planned",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "Greeting script",
       "run": {
         "visits": [
@@ -215,9 +213,36 @@ window.dashboardLive&&window.dashboardLive("board",
             "from": "2026-12-26T00:21:41Z",
             "to": "2026-12-26T00:22:58Z",
             "ms": 77000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-26T00:22:58Z",
+            "to": "2026-12-26T00:39:08Z",
+            "ms": 970000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-26T00:39:08Z",
+            "to": "2026-12-26T00:39:27Z",
+            "ms": 19000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-26T00:39:27Z",
+            "to": "2026-12-26T00:39:56Z",
+            "ms": 29000
           }
         ],
-        "activeMs": 1377000,
+        "activeMs": 2395000,
         "untimed": 1,
         "rows": 6,
         "asBuilt": {
@@ -237,7 +262,7 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-25T23:57:56Z",
-        "merged": null
+        "merged": "2026-12-26T00:39:56Z"
       },
       "group": "6",
       "order": 1
@@ -251,8 +276,10 @@ window.dashboardLive&&window.dashboardLive("board",
       "waitsOn": [
         {
           "issue": 7,
-          "state": "OPEN",
-          "build": "blocking",
+          "state": "CLOSED",
+          "stateReason": "COMPLETED",
+          "closedAt": "2026-12-26T00:39:57Z",
+          "build": "clear",
           "locality": "local-repository"
         }
       ],
@@ -261,20 +288,14 @@ window.dashboardLive&&window.dashboardLive("board",
       "folder": null,
       "branch": null,
       "system": "greeting-script",
-      "step": null,
-      "detail": "Kept as #8; its run has not started. It starts once #7 has landed.",
+      "step": "implementation",
+      "detail": "1 of 2 units landed; #8 complete, awaiting its landing.",
       "qa": [],
       "qaMax": null,
-      "status": "next",
+      "status": "complete",
       "landed": null,
       "reconciliation": null,
-      "active": false,
-      "next": true,
-      "blockedBy": [
-        {
-          "issue": 7
-        }
-      ],
+      "active": true,
       "systemName": "Greeting script",
       "run": null,
       "group": "6",
@@ -291,7 +312,8 @@ window.dashboardLive&&window.dashboardLive("board",
         {
           "issue": 7,
           "title": "Add greet.sh with its test",
-          "state": "OPEN"
+          "state": "CLOSED",
+          "stateReason": "COMPLETED"
         },
         {
           "issue": 8,

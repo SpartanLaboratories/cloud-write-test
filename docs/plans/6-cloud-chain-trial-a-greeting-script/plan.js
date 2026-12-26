@@ -34,8 +34,8 @@ window.dashboardLive&&window.dashboardLive("plan",
   "wip": {
     "step": "implementation",
     "since": "2026-12-25T23:57:56Z",
-    "updated": "2026-12-26T00:22:58Z",
-    "detail": "0 of 2 units landed; #7 complete, awaiting its landing; #8 up next.",
+    "updated": "2026-12-26T00:52:53Z",
+    "detail": "1 of 2 units landed; #8 complete, awaiting its landing.",
     "steps": [
       "sizing",
       "interview",
@@ -49,7 +49,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "landed"
     ],
     "current": [
-      "greet-script.built"
+      "readme-sentence.built"
     ],
     "questions": [],
     "research": null,
@@ -311,7 +311,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         }
       ]
     },
-    "next": "readme-sentence",
+    "next": null,
     "qa": [],
     "qaMax": 3,
     "waitingOn": null,
@@ -519,6 +519,16 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-26",
       "column": "built",
       "label": "#7 complete: the review approved"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "#7 landed"
+    },
+    {
+      "date": "2026-12-26",
+      "column": "built",
+      "label": "#8 complete: the review approved"
     }
   ],
   "rows": [
@@ -540,343 +550,9 @@ window.dashboardLive&&window.dashboardLive("plan",
         "prior": "open",
         "dates": {
           "created": "2026-12-25",
-          "landed": null
+          "landed": "2026-12-26"
         },
         "entry": "kept",
-        "live": {
-          "step": "document",
-          "since": "2026-12-26T00:22:58Z",
-          "updated": "2026-12-26T00:36:33Z",
-          "detail": "Document: 6 of 6 stages done; every stage done.",
-          "steps": [
-            "sizing",
-            "interview",
-            "research",
-            "plan",
-            "branch",
-            "implementation",
-            "qa",
-            "remediation",
-            "document",
-            "landing",
-            "merge",
-            "landed"
-          ],
-          "waitingOn": null,
-          "resume": null,
-          "qa": [
-            {
-              "pass": 1,
-              "verdict": "approved",
-              "date": "2026-12-26",
-              "at": "2026-12-26T00:22:58Z",
-              "findings": {
-                "test": 0,
-                "code": 0
-              },
-              "severity": {
-                "minor": 0,
-                "other": 0
-              }
-            }
-          ],
-          "qaMax": 3,
-          "status": "building",
-          "branch": "feat/issue-7-add-greet-sh-with-its-test",
-          "event": {
-            "name": "document",
-            "at": "2026-12-26T00:36:33Z",
-            "note": "6 of 6 stages done"
-          },
-          "interview": [
-            {
-              "text": "When `greet.sh` is given more than one word, as in `sh greet.sh Ada Lovelace`, what does it print?",
-              "options": [
-                "`Hello, Ada!`: the first word is the name and the rest is ignored.",
-                "`Hello, Ada Lovelace!`: all the words together are the name.",
-                "No greeting: a usage line on standard error and exit status 2."
-              ],
-              "answer": "`Hello, Ada!`: the first word is the name and the rest is ignored.",
-              "asked": "2026-12-26T00:04:27Z",
-              "answered": "2026-12-26T00:06:32Z"
-            },
-            {
-              "text": "Does an empty name, as in `sh greet.sh \"\"`, count as no name?",
-              "options": [
-                "Yes: it prints `Hello, world!`.",
-                "No: the empty name is printed as given, `Hello, !`."
-              ],
-              "answer": "Yes: an empty name counts as no name and gets the default greeting, `Hello, world!`.",
-              "asked": "2026-12-26T00:04:27Z",
-              "answered": "2026-12-26T00:06:32Z"
-            }
-          ],
-          "document": {
-            "tasks": [
-              {
-                "id": "documentation-review",
-                "name": "Documentation review",
-                "state": "done",
-                "started": "2026-12-26T00:22:59Z",
-                "finished": "2026-12-26T00:24:55Z"
-              },
-              {
-                "id": "reconcile-documentation",
-                "name": "Reconcile documentation",
-                "state": "done",
-                "started": "2026-12-26T00:24:55Z",
-                "finished": "2026-12-26T00:26:09Z"
-              },
-              {
-                "id": "reconcile-plan",
-                "name": "Reconcile plan",
-                "state": "done",
-                "started": "2026-12-26T00:26:09Z",
-                "finished": "2026-12-26T00:28:51Z"
-              },
-              {
-                "id": "readme-changelog",
-                "name": "README and CHANGELOG",
-                "state": "done",
-                "finished": "2026-12-26T00:28:51Z"
-              },
-              {
-                "id": "state-boards",
-                "name": "State boards",
-                "state": "done",
-                "started": "2026-12-26T00:28:51Z",
-                "finished": "2026-12-26T00:33:50Z"
-              },
-              {
-                "id": "document-landing",
-                "name": "Document commit",
-                "state": "done",
-                "started": "2026-12-26T00:33:50Z",
-                "finished": "2026-12-26T00:36:33Z"
-              }
-            ]
-          },
-          "history": {
-            "sizing": [
-              {
-                "since": null,
-                "ended": "2026-12-25T23:57:56Z",
-                "endedBy": "sized",
-                "to": "interview"
-              }
-            ],
-            "interview": [
-              {
-                "since": "2026-12-25T23:57:56Z",
-                "ended": "2026-12-26T00:04:27Z",
-                "endedBy": "halted",
-                "to": "interview",
-                "event": {
-                  "name": "sized",
-                  "at": "2026-12-25T23:57:56Z"
-                },
-                "detail": "Sized; the interview starts.",
-                "interview": [
-                  {
-                    "text": "When `greet.sh` is given more than one word, as in `sh greet.sh Ada Lovelace`, what does it print?",
-                    "options": [
-                      "`Hello, Ada!`: the first word is the name and the rest is ignored.",
-                      "`Hello, Ada Lovelace!`: all the words together are the name.",
-                      "No greeting: a usage line on standard error and exit status 2."
-                    ],
-                    "answer": "`Hello, Ada!`: the first word is the name and the rest is ignored.",
-                    "asked": "2026-12-26T00:04:27Z",
-                    "answered": "2026-12-26T00:06:32Z"
-                  },
-                  {
-                    "text": "Does an empty name, as in `sh greet.sh \"\"`, count as no name?",
-                    "options": [
-                      "Yes: it prints `Hello, world!`.",
-                      "No: the empty name is printed as given, `Hello, !`."
-                    ],
-                    "answer": "Yes: an empty name counts as no name and gets the default greeting, `Hello, world!`.",
-                    "asked": "2026-12-26T00:04:27Z",
-                    "answered": "2026-12-26T00:06:32Z"
-                  }
-                ],
-                "held": true
-              },
-              {
-                "since": "2026-12-26T00:06:32Z",
-                "ended": "2026-12-26T00:07:08Z",
-                "endedBy": "researched",
-                "to": "plan",
-                "event": {
-                  "name": "resumed",
-                  "at": "2026-12-26T00:06:32Z"
-                },
-                "detail": "The first word is the name and the rest is ignored; an empty name counts as no name and gets the default greeting.",
-                "interview": [
-                  {
-                    "text": "When `greet.sh` is given more than one word, as in `sh greet.sh Ada Lovelace`, what does it print?",
-                    "options": [
-                      "`Hello, Ada!`: the first word is the name and the rest is ignored.",
-                      "`Hello, Ada Lovelace!`: all the words together are the name.",
-                      "No greeting: a usage line on standard error and exit status 2."
-                    ],
-                    "answer": "`Hello, Ada!`: the first word is the name and the rest is ignored.",
-                    "asked": "2026-12-26T00:04:27Z",
-                    "answered": "2026-12-26T00:06:32Z"
-                  },
-                  {
-                    "text": "Does an empty name, as in `sh greet.sh \"\"`, count as no name?",
-                    "options": [
-                      "Yes: it prints `Hello, world!`.",
-                      "No: the empty name is printed as given, `Hello, !`."
-                    ],
-                    "answer": "Yes: an empty name counts as no name and gets the default greeting, `Hello, world!`.",
-                    "asked": "2026-12-26T00:04:27Z",
-                    "answered": "2026-12-26T00:06:32Z"
-                  }
-                ]
-              }
-            ],
-            "plan": [
-              {
-                "since": "2026-12-26T00:07:08Z",
-                "ended": "2026-12-26T00:19:55Z",
-                "endedBy": "plan-accepted",
-                "to": "branch",
-                "event": {
-                  "name": "plan-stage",
-                  "at": "2026-12-26T00:19:16Z"
-                },
-                "detail": "The surroundings are written down: nothing is published, no caller is affected, the landing unblocks #8, and no follow-up is left.",
-                "plan": {
-                  "state": "re-pass",
-                  "from": "parent",
-                  "since": "2026-12-26T00:07:08Z",
-                  "stages": [
-                    {
-                      "id": "re-pass",
-                      "state": "done",
-                      "started": "2026-12-26T00:07:08Z",
-                      "finished": "2026-12-26T00:08:40Z",
-                      "report": "The design of this unit holds against main as it stands: every place it cites reads as cited, nothing in the repository calls the script it adds, and what the script does with an empty name and with further words is settled."
-                    },
-                    {
-                      "id": "write",
-                      "state": "done",
-                      "started": "2026-12-26T00:08:40Z",
-                      "finished": "2026-12-26T00:13:27Z",
-                      "report": "The plan is drafted in full: three new files at the repository root, with the text of the script, of its test with five checks, and of the first changelog entry."
-                    },
-                    {
-                      "id": "check",
-                      "state": "done",
-                      "started": "2026-12-26T00:13:27Z",
-                      "finished": "2026-12-26T00:17:12Z",
-                      "report": "The plan is accepted: it covers everything the issue asks and gives #8 what it relies on, and its script and test, run exactly as written, pass in dash and in bash.",
-                      "result": "accepted"
-                    },
-                    {
-                      "id": "consequences",
-                      "state": "done",
-                      "started": "2026-12-26T00:17:12Z",
-                      "finished": "2026-12-26T00:19:16Z",
-                      "report": "The surroundings are written down: nothing is published, no caller is affected, the landing unblocks #8, and no follow-up is left."
-                    },
-                    {
-                      "id": "report",
-                      "state": "done",
-                      "started": "2026-12-26T00:19:16Z",
-                      "finished": "2026-12-26T00:19:55Z",
-                      "report": "The plan adds the script, its test with five checks and the repository's first changelog, and leaves nothing open."
-                    }
-                  ]
-                }
-              }
-            ],
-            "branch": [
-              {
-                "since": "2026-12-26T00:19:55Z",
-                "ended": "2026-12-26T00:20:49Z",
-                "endedBy": "branch-cut",
-                "to": "implementation",
-                "event": {
-                  "name": "plan-accepted",
-                  "at": "2026-12-26T00:19:55Z"
-                },
-                "detail": "The plan adds the script, its test with five checks and the repository's first changelog, and leaves nothing open.",
-                "branch": "feat/issue-7-add-greet-sh-with-its-test"
-              }
-            ],
-            "implementation": [
-              {
-                "since": "2026-12-26T00:20:49Z",
-                "ended": "2026-12-26T00:21:41Z",
-                "endedBy": "qa-pass",
-                "to": "qa",
-                "event": {
-                  "name": "implementation-stage",
-                  "at": "2026-12-26T00:21:40Z"
-                },
-                "detail": "The script, its test and the changelog are built as planned; the test's five checks pass where `sh` is dash and where it is bash."
-              }
-            ],
-            "qa": [
-              {
-                "since": "2026-12-26T00:21:41Z",
-                "ended": "2026-12-26T00:22:58Z",
-                "endedBy": "qa-pass",
-                "to": "document",
-                "event": {
-                  "name": "qa-pass",
-                  "at": "2026-12-26T00:21:41Z",
-                  "note": "Quality Review 1: running"
-                },
-                "detail": "Quality Review 1 running.",
-                "qa": [
-                  {
-                    "pass": 1,
-                    "verdict": "approved",
-                    "date": "2026-12-26",
-                    "at": "2026-12-26T00:22:58Z",
-                    "findings": {
-                      "test": 0,
-                      "code": 0
-                    },
-                    "severity": {
-                      "minor": 0,
-                      "other": 0
-                    }
-                  }
-                ]
-              }
-            ]
-          },
-          "recon": {
-            "research": {
-              "reconstructed": true,
-              "ended": "2026-12-26",
-              "trail": [
-                {
-                  "date": "2026-12-26",
-                  "label": "Nothing to research; the plan next"
-                }
-              ],
-              "milestones": [
-                {
-                  "date": "2026-12-25",
-                  "label": "Gaps written from the design of #6",
-                  "ref": "../architecture.md#7-add-greetsh-with-its-test",
-                  "note": "read against main at 3cbf823; the design of #6 needed no research"
-                }
-              ]
-            },
-            "remediation": {
-              "reconstructed": true,
-              "ended": null,
-              "trail": [],
-              "milestones": []
-            }
-          }
-        },
         "tests": {
           "base": "main",
           "updated": "2026-12-26T00:22:58Z",
@@ -973,9 +649,36 @@ window.dashboardLive&&window.dashboardLive("plan",
               "from": "2026-12-26T00:21:41Z",
               "to": "2026-12-26T00:22:58Z",
               "ms": 77000
+            },
+            {
+              "step": "document",
+              "label": "Document",
+              "family": "landing",
+              "shade": 0,
+              "from": "2026-12-26T00:22:58Z",
+              "to": "2026-12-26T00:39:08Z",
+              "ms": 970000
+            },
+            {
+              "step": "landing",
+              "label": "Landing",
+              "family": "landing",
+              "shade": 50,
+              "from": "2026-12-26T00:39:08Z",
+              "to": "2026-12-26T00:39:27Z",
+              "ms": 19000
+            },
+            {
+              "step": "merge",
+              "label": "Merge",
+              "family": "landing",
+              "shade": 100,
+              "from": "2026-12-26T00:39:27Z",
+              "to": "2026-12-26T00:39:56Z",
+              "ms": 29000
             }
           ],
-          "activeMs": 1377000,
+          "activeMs": 2395000,
           "untimed": 1,
           "rows": 6,
           "asBuilt": {
@@ -995,7 +698,36 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ],
           "sized": "2026-12-25T23:57:56Z",
-          "merged": null
+          "merged": "2026-12-26T00:39:56Z"
+        },
+        "dump": {
+          "merge": "b40f439",
+          "dumps": 0,
+          "changed": false,
+          "lines": [
+            0,
+            0
+          ],
+          "classes": [
+            0,
+            0
+          ],
+          "members": [
+            0,
+            0
+          ],
+          "added": {
+            "classes": 0,
+            "members": 0
+          },
+          "removed": {
+            "classes": 0,
+            "members": 0
+          }
+        },
+        "landing": {
+          "pr": 10,
+          "merge": "b40f439cab04fdbb9e3ac25a73fe3374b5deb06c"
         }
       },
       "gap": {
@@ -1100,8 +832,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "architecture.md#7-add-greetsh-with-its-test"
       },
       "asBuilt": {
-        "state": "complete",
-        "summary": "#7's run: the review approved; it is not merged yet."
+        "state": "landed",
+        "summary": "Landed as built: `greet.sh`, `greet.test.sh` and the repository's first `CHANGELOG.md` stand at the repository root, with the commands the unit's plan gives and four more line comments. A missing or empty name gets `Hello, world!`, and words after the first are ignored. The test's five checks pass in dash and in bash. `README.md` was left to #8, which can start."
       }
     },
     {
@@ -1197,8 +929,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         "link": "architecture.md#8-say-in-the-readme-what-greetsh-does"
       },
       "asBuilt": {
-        "state": "pending",
-        "summary": "Kept as #8; its run has not started. It starts once #7 has landed."
+        "state": "complete",
+        "summary": "#8's run: the review approved; it is not merged yet."
       }
     }
   ],
@@ -1216,12 +948,20 @@ window.dashboardLive&&window.dashboardLive("plan",
     "adaptation": [],
     "api": [],
     "conversion": [],
-    "changes": [],
+    "changes": [
+      {
+        "unit": "greet-script",
+        "when": "#7 landing",
+        "none": true,
+        "why": "It added the three files planned and nothing else outside its documents and boards; no caller is affected and nothing is published.",
+        "ref": "b40f439"
+      }
+    ],
     "units": [
       {
         "unit": "greet-script",
-        "basis": "plan",
-        "summary": "Adds `greet.sh`, `greet.test.sh` and the repository's first `CHANGELOG.md`; `README.md` and `write-check.md` stay as they are. Nothing in the repository runs a script, so no caller is affected, and nothing is published. The landing unblocks #8 and leaves no follow-up.",
+        "basis": "as-built",
+        "summary": "Added `greet.sh`, `greet.test.sh` and the repository's first `CHANGELOG.md`; `README.md` and `write-check.md` stayed as they were. Nothing in the repository runs the script but its own test, so no caller is affected, and nothing is published. The landing unblocks #8 and leaves no follow-up.",
         "release": {
           "bump": "none",
           "version": null,

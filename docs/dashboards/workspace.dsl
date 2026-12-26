@@ -1,5 +1,5 @@
 // cloud-write-test — C4 model as code (Structurizr DSL): the systems and how they interact. Source of truth for the board beside it.
-// As-is at cloud-write-test feat/issue-7-add-greet-sh-with-its-test 92209a7 (2026-12-26). Code is authoritative on any conflict.
+// As-is at cloud-write-test docs/issue-8-say-in-the-readme-what-greet-sh-does 8a30a29 (2026-12-26). Code is authoritative on any conflict.
 workspace "cloud-write-test" "A throwaway repository for testing writes to GitHub." {
 
     !identifiers hierarchical
